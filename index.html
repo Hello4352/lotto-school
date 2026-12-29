@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학교 행사 추첨</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10131d;
+ color:white;
+ text-align:center;
+}
+header{padding:25px 10px}
+h1{margin:5px;font-size:28px}
+.subtitle{color:#aab0c4}
+.container{max-width:600px;margin:auto;padding:15px}
+button{
+ border:0;border-radius:12px;padding:15px;
+ background:#292f43;color:white;
+ font-size:17px;font-weight:bold;
+ cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+.class-btn{background:#394b85}
+.number-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ margin-top:20px;
+}
+.number-btn{background:#29344e}
+.number-btn.selected{background:#3eaa79}
+.hidden{display:none!important}
+.panel{
+ background:#1c2233;
+ padding:20px;
+ border-radius:16px;
+ margin-top:20px;
+}
+input{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ margin:7px 0;
+ font-size:16px;
+}
+.primary{background:#5576e8;width:100%;margin-top:10px}
+.back{background:#41485b;margin-top:15px}
+.admin{background:#7149a8;width:100%;margin-top:35px}
+.result{font-size:22px;font-weight:bold;margin:20px}
+</style>
+</head>
+<body>
+<header>
+ <h1>학교 행사 추첨</h1>
+ <div class="subtitle">참가 번호 확인 시스템</div>
+</header>
+
+<div class="container">
+
+<section id="home">
+ <h2>반을 선택하세요</h2>
+ <div class="grid" id="classes"></div>
+ <button class="admin" onclick="showAdminLogin()">관리자</button>
+</section>
+
+<section id="numbers" class="hidden">
+ <h2 id="classTitle"></h2>
+ <p class="subtitle">번호를 선택하세요</p>
+ <div class="number-grid" id="numberGrid"></div>
+ <button class="back" onclick="goHome()">뒤로</button>
+</section>
+
+<section id="detail" class="hidden">
+ <h2 id="detailTitle"></h2>
+ <div class="panel">
+  <div id="detailContent">등록된 참가 정보가 없습니다.</div>
+ </div>
+ <button class="back" onclick="goNumbers()">뒤로</button>
+</section>
+
+<section id="login" class="hidden">
+ <h2>관리자 로그인</h2>
+ <div class="panel">
+  <input id="email" type="email" placeholder="관리자 이메일">
+  <input id="password" type="password" placeholder="비밀번호">
+  <button class="primary" onclick="login()">로그인</button>
+ </div>
+ <button class="back" onclick="goHome()">뒤로</button>
+</section>
+
+<section id="admin" class="hidden">
+ <h2>관리자 페이지</h2>
+ <div class="panel">
+  <h3>참가 번호 관리</h3>
+  <select id="adminClass">
+   <option value="1">1반</option>
+   <option value="2">2반</option>
+   <option value="3">3반</option>
+   <option value="4">4반</option>
+   <option value="5">5반</option>
+   <option value="6">6반</option>
+   <option value="7">7반</option>
+  </select>
+  <select id="adminNumber"></select>
+  <input id="participant" placeholder="참가자 정보">
+  <button class="primary" onclick="saveParticipant()">저장</button>
+  <button class="back" onclick="deleteParticipant()">삭제</button>
+ </div>
+ <div class="panel">
+  <h3>무작위 추첨</h3>
+  <button class="primary" onclick="drawWinner()">당첨자 추첨</button>
+  <div id="winner" class="result"></div>
+ </div>
+ <button class="back" onclick="logout()">로그아웃</button>
+</section>
+
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+ getDatabase,ref,set,get,remove,onValue
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+import {
+ getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBGQcW-BNOtNCNmL62oD7D_jofa7MMu7J8",
+ authDomain:"lotto-school.firebaseapp.com",
+ databaseURL:"https://lotto-school-default-rtdb.firebaseio.com",
+ projectId:"lotto-school",
+ storageBucket:"lotto-school.firebasestorage.app",
+ messagingSenderId:"718316783022",
+ appId:"1:718316783022:web:5511f0f693f01b8013343f",
+ measurementId:"G-67BQN2ZCW6"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+const auth=getAuth(app);
+
+let selectedClass=1;
+let selectedNumber=1;
+let participants={};
+
+const $=id=>document.getElementById(id);
+
+function show(id){
+ ["home","numbers","detail","login","admin"].forEach(x=>
+  $(x).classList.add("hidden")
+ );
+ $(id).classList.remove("hidden");
+}
+
+function initialize(){
+ for(let i=1;i<=7;i++){
+  const b=document.createElement("button");
+  b.className="class-btn";
+  b.textContent=i+"반";
+  b.onclick=()=>openClass(i);
+  $("classes").appendChild(b);
+ }
+ for(let i=1;i<=28;i++){
+  const a=document.createElement("option");
+  a.value=i;
+  a.textContent=i+"번";
+  $("adminNumber").appendChild(a);
+ }
+}
+
+function openClass(n){
+ selectedClass=n;
+ $("classTitle").textContent=n+"반";
+ const grid=$("numberGrid");
+ grid.innerHTML="";
+ for(let i=1;i<=28;i++){
+  const b=document.createElement("button");
+  b.className="number-btn";
+  b.textContent=i+"번";
+  if(participants[n]?.[i])b.classList.add("selected");
+  b.onclick=()=>openDetail(i);
+  grid.appendChild(b);
+ }
+ show("numbers");
+}
+
+async function openDetail(n){
+ selectedNumber=n;
+ $("detailTitle").textContent=selectedClass+"반 "+n+"번";
+ const snap=await get(ref(db,`participants/${selectedClass}/${n}`));
+ $("detailContent").textContent=
+  snap.exists()?snap.val():"등록된 참가 정보가 없습니다.";
+ show("detail");
+}
+
+function goHome(){show("home")}
+function goNumbers(){openClass(selectedClass)}
+function showAdminLogin(){show("login")}
+
+async function login(){
+ try{
+  await signInWithEmailAndPassword(
+   auth,$("email").value,$("password").value
+  );
+  show("admin");
+ }catch(e){
+  alert("로그인 실패: 이메일과 비밀번호를 확인하세요.");
+ }
+}
+
+async function logout(){
+ await signOut(auth);
+ show("home");
+}
+
+async function saveParticipant(){
+ const value=$("participant").value.trim();
+ if(!value)return alert("참가자 정보를 입력하세요.");
+ const c=$("adminClass").value;
+ const n=$("adminNumber").value;
+ try{
+  await set(ref(db,`participants/${c}/${n}`),value);
+  alert("저장했습니다.");
+  $("participant").value="";
+ }catch(e){alert("저장 실패: "+e.message)}
+}
+
+async function deleteParticipant(){
+ const c=$("adminClass").value;
+ const n=$("adminNumber").value;
+ try{
+  await remove(ref(db,`participants/${c}/${n}`));
+  alert("삭제했습니다.");
+ }catch(e){alert("삭제 실패: "+e.message)}
+}
+
+async function drawWinner(){
+ try{
+  const snap=await get(ref(db,"participants"));
+  if(!snap.exists())return alert("등록된 참가자가 없습니다.");
+  const list=[];
+  const data=snap.val();
+  for(const c in data){
+   for(const n in data[c]){
+    list.push(c+"반 "+n+"번");
+   }
+  }
+  if(!list.length)return alert("참가자가 없습니다.");
+  const winner=list[Math.floor(Math.random()*list.length)];
+  $("winner").textContent=winner;
+ }catch(e){alert("추첨 실패: "+e.message)}
+}
+
+onValue(ref(db,"participants"),snapshot=>{
+ participants=snapshot.val()||{};
+ if(!$("numbers").classList.contains("hidden"))openClass(selectedClass);
+});
+
+onAuthStateChanged(auth,user=>{
+ if(user && !$("admin").classList.contains("hidden")){
+  // 관리자 로그인 상태 유지
+ }
+});
+
+window.openClass=openClass;
+window.goHome=goHome;
+window.goNumbers=goNumbers;
+window.showAdminLogin=showAdminLogin;
+window.login=login;
+window.logout=logout;
+window.saveParticipant=saveParticipant;
+window.deleteParticipant=deleteParticipant;
+window.drawWinner=drawWinner;
+
+initialize();
+</script>
+</body>
+</html>
