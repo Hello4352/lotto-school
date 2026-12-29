@@ -4,136 +4,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>학교 행사 추첨</title>
+<title>학교 번호 확인 시스템</title>
+
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- font-family:Arial,sans-serif;
- background:#10131d;
+ background:#101522;
  color:white;
+ font-family:Arial,sans-serif;
+}
+header{
  text-align:center;
+ padding:28px 10px 18px;
 }
-header{padding:25px 10px}
-h1{margin:5px;font-size:28px}
-.subtitle{color:#aab0c4}
+header h1{margin:0;font-size:27px}
+header p{color:#9ca8c0;font-size:14px}
 .container{max-width:600px;margin:auto;padding:15px}
-button{
- border:0;border-radius:12px;padding:15px;
- background:#292f43;color:white;
- font-size:17px;font-weight:bold;
- cursor:pointer;
+.panel{
+ background:#1c2638;
+ border:1px solid #303c52;
+ border-radius:17px;
+ padding:20px;
+ margin-bottom:16px;
 }
-button:active{transform:scale(.97)}
+h2{font-size:21px;margin:5px 0 15px}
 .grid{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:12px;
- margin-top:20px;
+ gap:11px;
 }
-.class-btn{background:#394b85}
-.number-grid{
+.numbers{
  display:grid;
  grid-template-columns:repeat(4,1fr);
  gap:10px;
- margin-top:20px;
 }
-.number-btn{background:#29344e}
-.number-btn.selected{background:#3eaa79}
+button{
+ border:0;
+ border-radius:12px;
+ padding:15px 8px;
+ font-size:16px;
+ font-weight:bold;
+ color:white;
+ background:#34445f;
+ cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.class-btn{background:#405d9c}
+.number-btn{background:#303e57}
+.number-btn.registered{background:#287d65}
+.primary{background:#5278df;width:100%;margin-top:12px}
+.secondary{background:#46536b;width:100%;margin-top:10px}
+.danger{background:#a33d50;width:100%;margin-top:10px}
+.admin-btn{background:#674a94;width:100%;margin-top:25px}
 .hidden{display:none!important}
-.panel{
- background:#1c2233;
- padding:20px;
- border-radius:16px;
- margin-top:20px;
-}
-input{
+input,select{
  width:100%;
  padding:14px;
- border:0;
+ margin:6px 0;
  border-radius:10px;
- margin:7px 0;
+ border:1px solid #45536a;
+ background:#101a2a;
+ color:white;
  font-size:16px;
 }
-.primary{background:#5576e8;width:100%;margin-top:10px}
-.back{background:#41485b;margin-top:15px}
-.admin{background:#7149a8;width:100%;margin-top:35px}
-.result{font-size:22px;font-weight:bold;margin:20px}
+.ball-row{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:9px;
+ margin:20px 0;
+}
+.ball{
+ width:43px;height:43px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ border-radius:50%;
+ background:#405f9e;
+ font-size:17px;
+ font-weight:bold;
+}
+.ball-input{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+}
+.status{
+ color:#aab6cb;
+ text-align:center;
+ margin:15px 0;
+}
+.small{font-size:13px;color:#aab6cb}
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:15px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <h1>학교 행사 추첨</h1>
- <div class="subtitle">참가 번호 확인 시스템</div>
+ <h1>NUMBER SYSTEM</h1>
+ <p>학교 행사 번호 확인 시스템</p>
 </header>
 
 <div class="container">
 
+<!-- 학생 반 선택 -->
 <section id="home">
- <h2>반을 선택하세요</h2>
- <div class="grid" id="classes"></div>
- <button class="admin" onclick="showAdminLogin()">관리자</button>
-</section>
-
-<section id="numbers" class="hidden">
- <h2 id="classTitle"></h2>
- <p class="subtitle">번호를 선택하세요</p>
- <div class="number-grid" id="numberGrid"></div>
- <button class="back" onclick="goHome()">뒤로</button>
-</section>
-
-<section id="detail" class="hidden">
- <h2 id="detailTitle"></h2>
  <div class="panel">
-  <div id="detailContent">등록된 참가 정보가 없습니다.</div>
+  <h2>반을 선택하세요</h2>
+  <div class="grid" id="classGrid"></div>
  </div>
- <button class="back" onclick="goNumbers()">뒤로</button>
+ <button class="admin-btn" onclick="showLogin()">관리자 로그인</button>
 </section>
 
-<section id="login" class="hidden">
- <h2>관리자 로그인</h2>
+<!-- 학생 번호 선택 -->
+<section id="numberPage" class="hidden">
  <div class="panel">
+  <div class="topbar">
+   <h2 id="classTitle">1반</h2>
+   <button onclick="goHome()">뒤로</button>
+  </div>
+  <p class="small">확인할 번호를 선택하세요.</p>
+  <div class="numbers" id="numberGrid"></div>
+ </div>
+</section>
+
+<!-- 학생 결과 -->
+<section id="detailPage" class="hidden">
+ <div class="panel">
+  <h2 id="detailTitle">1반 1번</h2>
+  <div id="detailResult"></div>
+  <button class="secondary" onclick="goNumbers()">뒤로</button>
+ </div>
+</section>
+
+<!-- 관리자 로그인 -->
+<section id="loginPage" class="hidden">
+ <div class="panel">
+  <h2>관리자 로그인</h2>
   <input id="email" type="email" placeholder="관리자 이메일">
   <input id="password" type="password" placeholder="비밀번호">
   <button class="primary" onclick="login()">로그인</button>
+  <button class="secondary" onclick="goHome()">뒤로</button>
  </div>
- <button class="back" onclick="goHome()">뒤로</button>
 </section>
 
-<section id="admin" class="hidden">
- <h2>관리자 페이지</h2>
+<!-- 관리자 페이지 -->
+<section id="adminPage" class="hidden">
+
  <div class="panel">
-  <h3>참가 번호 관리</h3>
-  <select id="adminClass">
-   <option value="1">1반</option>
-   <option value="2">2반</option>
-   <option value="3">3반</option>
-   <option value="4">4반</option>
-   <option value="5">5반</option>
-   <option value="6">6반</option>
-   <option value="7">7반</option>
-  </select>
-  <select id="adminNumber"></select>
-  <input id="participant" placeholder="참가자 정보">
-  <button class="primary" onclick="saveParticipant()">저장</button>
-  <button class="back" onclick="deleteParticipant()">삭제</button>
+  <div class="topbar">
+   <h2>관리자 페이지</h2>
+   <button onclick="logout()">로그아웃</button>
+  </div>
+
+  <h3>번호 등록 및 수정</h3>
+
+  <label>반 선택</label>
+  <select id="adminClass"></select>
+
+  <label>번호 선택</label>
+  <select id="adminSlot"></select>
+
+  <p class="small">1~45 사이의 숫자 6개를 입력하세요.</p>
+
+  <div class="ball-input">
+   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 1">
+   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 2">
+   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 3">
+   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 4">
+   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 5">
+   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 6">
+  </div>
+
+  <button class="primary" onclick="saveNumbers()">저장하기</button>
+  <button class="danger" onclick="deleteNumbers()">삭제하기</button>
  </div>
+
  <div class="panel">
-  <h3>무작위 추첨</h3>
-  <button class="primary" onclick="drawWinner()">당첨자 추첨</button>
-  <div id="winner" class="result"></div>
+  <h3>반별 등록 현황</h3>
+  <div id="statistics"></div>
  </div>
- <button class="back" onclick="logout()">로그아웃</button>
+
 </section>
 
 </div>
 
 <script type="module">
+
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
- getDatabase,ref,set,get,remove,onValue
+ getDatabase,ref,set,remove,onValue,get
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
 import {
@@ -155,71 +224,125 @@ const app=initializeApp(firebaseConfig);
 const db=getDatabase(app);
 const auth=getAuth(app);
 
-let selectedClass=1;
-let selectedNumber=1;
-let participants={};
+let currentClass=1;
+let currentSlot=1;
+let allData={};
 
 const $=id=>document.getElementById(id);
 
 function show(id){
- ["home","numbers","detail","login","admin"].forEach(x=>
-  $(x).classList.add("hidden")
- );
+ ["home","numberPage","detailPage","loginPage","adminPage"]
+ .forEach(x=>$(x).classList.add("hidden"));
  $(id).classList.remove("hidden");
 }
 
+function makeOptions(element,start,end){
+ element.innerHTML="";
+ for(let i=start;i<=end;i++){
+  const option=document.createElement("option");
+  option.value=i;
+  option.textContent=i+"번";
+  element.appendChild(option);
+ }
+}
+
+// 첫 화면
 function initialize(){
+
  for(let i=1;i<=7;i++){
-  const b=document.createElement("button");
-  b.className="class-btn";
-  b.textContent=i+"반";
-  b.onclick=()=>openClass(i);
-  $("classes").appendChild(b);
+  const button=document.createElement("button");
+  button.className="class-btn";
+  button.textContent=i+"반";
+  button.onclick=()=>openClass(i);
+  $("classGrid").appendChild(button);
  }
- for(let i=1;i<=28;i++){
-  const a=document.createElement("option");
-  a.value=i;
-  a.textContent=i+"번";
-  $("adminNumber").appendChild(a);
- }
-}
 
-function openClass(n){
- selectedClass=n;
- $("classTitle").textContent=n+"반";
- const grid=$("numberGrid");
- grid.innerHTML="";
- for(let i=1;i<=28;i++){
-  const b=document.createElement("button");
-  b.className="number-btn";
-  b.textContent=i+"번";
-  if(participants[n]?.[i])b.classList.add("selected");
-  b.onclick=()=>openDetail(i);
-  grid.appendChild(b);
- }
- show("numbers");
-}
+ makeOptions($("adminClass"),1,7);
+ makeOptions($("adminSlot"),1,28);
 
-async function openDetail(n){
- selectedNumber=n;
- $("detailTitle").textContent=selectedClass+"반 "+n+"번";
- const snap=await get(ref(db,`participants/${selectedClass}/${n}`));
- $("detailContent").textContent=
-  snap.exists()?snap.val():"등록된 참가 정보가 없습니다.";
- show("detail");
+ $("adminClass").onchange=loadAdminEntry;
+ $("adminSlot").onchange=loadAdminEntry;
 }
 
 function goHome(){show("home")}
-function goNumbers(){openClass(selectedClass)}
-function showAdminLogin(){show("login")}
+function goNumbers(){openClass(currentClass)}
+
+function openClass(classNo){
+ currentClass=classNo;
+ $("classTitle").textContent=classNo+"반";
+
+ const grid=$("numberGrid");
+ grid.innerHTML="";
+
+ for(let i=1;i<=28;i++){
+  const button=document.createElement("button");
+  button.className="number-btn";
+  button.textContent=i+"번";
+
+  if(allData[classNo]?.[i]){
+   button.classList.add("registered");
+  }
+
+  button.onclick=()=>openDetail(i);
+  grid.appendChild(button);
+ }
+
+ show("numberPage");
+}
+
+async function openDetail(slotNo){
+ currentSlot=slotNo;
+
+ $("detailTitle").textContent=
+ currentClass+"반 "+slotNo+"번";
+
+ const result=$("detailResult");
+ result.innerHTML="";
+
+ const numbers=allData[currentClass]?.[slotNo];
+
+ if(!numbers){
+  result.textContent="아직 등록된 번호가 없습니다.";
+ }else{
+  const title=document.createElement("p");
+  title.className="status";
+  title.textContent="등록된 번호 6개";
+  result.appendChild(title);
+
+  const row=document.createElement("div");
+  row.className="ball-row";
+
+  numbers.forEach(n=>{
+   const ball=document.createElement("div");
+   ball.className="ball";
+   ball.textContent=n;
+   row.appendChild(ball);
+  });
+
+  result.appendChild(row);
+ }
+
+ show("detailPage");
+}
+
+// 관리자 로그인
+function showLogin(){show("loginPage")}
 
 async function login(){
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!email||!password){
+  alert("이메일과 비밀번호를 입력하세요.");
+  return;
+ }
+
  try{
-  await signInWithEmailAndPassword(
-   auth,$("email").value,$("password").value
-  );
-  show("admin");
- }catch(e){
+  await signInWithEmailAndPassword(auth,email,password);
+  show("adminPage");
+  updateStatistics();
+  loadAdminEntry();
+ }catch(error){
   alert("로그인 실패: 이메일과 비밀번호를 확인하세요.");
  }
 }
@@ -229,66 +352,120 @@ async function logout(){
  show("home");
 }
 
-async function saveParticipant(){
- const value=$("participant").value.trim();
- if(!value)return alert("참가자 정보를 입력하세요.");
- const c=$("adminClass").value;
- const n=$("adminNumber").value;
- try{
-  await set(ref(db,`participants/${c}/${n}`),value);
-  alert("저장했습니다.");
-  $("participant").value="";
- }catch(e){alert("저장 실패: "+e.message)}
-}
-
-async function deleteParticipant(){
- const c=$("adminClass").value;
- const n=$("adminNumber").value;
- try{
-  await remove(ref(db,`participants/${c}/${n}`));
-  alert("삭제했습니다.");
- }catch(e){alert("삭제 실패: "+e.message)}
-}
-
-async function drawWinner(){
- try{
-  const snap=await get(ref(db,"participants"));
-  if(!snap.exists())return alert("등록된 참가자가 없습니다.");
-  const list=[];
-  const data=snap.val();
-  for(const c in data){
-   for(const n in data[c]){
-    list.push(c+"반 "+n+"번");
-   }
-  }
-  if(!list.length)return alert("참가자가 없습니다.");
-  const winner=list[Math.floor(Math.random()*list.length)];
-  $("winner").textContent=winner;
- }catch(e){alert("추첨 실패: "+e.message)}
-}
-
-onValue(ref(db,"participants"),snapshot=>{
- participants=snapshot.val()||{};
- if(!$("numbers").classList.contains("hidden"))openClass(selectedClass);
-});
-
+// 로그인 상태 확인
 onAuthStateChanged(auth,user=>{
- if(user && !$("admin").classList.contains("hidden")){
-  // 관리자 로그인 상태 유지
+ if(user && !$("adminPage").classList.contains("hidden")){
+  updateStatistics();
  }
 });
 
-window.openClass=openClass;
+// 관리자 입력값 불러오기
+function loadAdminEntry(){
+ if(!auth.currentUser)return;
+
+ const c=$("adminClass").value;
+ const s=$("adminSlot").value;
+ const numbers=allData[c]?.[s]||[];
+
+ document.querySelectorAll(".numInput").forEach((input,i)=>{
+  input.value=numbers[i]??"";
+ });
+}
+
+// 숫자 저장
+async function saveNumbers(){
+
+ if(!auth.currentUser){
+  alert("관리자 로그인이 필요합니다.");
+  return;
+ }
+
+ const inputs=[...document.querySelectorAll(".numInput")];
+ const numbers=inputs.map(input=>Number(input.value));
+
+ if(numbers.some(n=>!Number.isInteger(n)||n<1||n>45)){
+  alert("1~45 사이의 숫자 6개를 모두 입력하세요.");
+  return;
+ }
+
+ if(new Set(numbers).size!==6){
+  alert("중복된 숫자가 있습니다.");
+  return;
+ }
+
+ const c=$("adminClass").value;
+ const s=$("adminSlot").value;
+
+ try{
+  await set(ref(db,`participants/${c}/${s}`),numbers);
+  alert("번호가 저장되었습니다.");
+ }catch(error){
+  alert("저장 실패: "+error.message);
+ }
+}
+
+// 숫자 삭제
+async function deleteNumbers(){
+
+ if(!auth.currentUser){
+  alert("관리자 로그인이 필요합니다.");
+  return;
+ }
+
+ const c=$("adminClass").value;
+ const s=$("adminSlot").value;
+
+ if(!confirm(c+"반 "+s+"번의 번호를 삭제할까요?"))return;
+
+ try{
+  await remove(ref(db,`participants/${c}/${s}`));
+  alert("삭제되었습니다.");
+  loadAdminEntry();
+ }catch(error){
+  alert("삭제 실패: "+error.message);
+ }
+}
+
+// 실시간 데이터 수신
+onValue(ref(db,"participants"),snapshot=>{
+ allData=snapshot.val()||{};
+
+ if(!$("numberPage").classList.contains("hidden")){
+  openClass(currentClass);
+ }
+
+ if(!$("detailPage").classList.contains("hidden")){
+  openDetail(currentSlot);
+ }
+
+ updateStatistics();
+});
+
+// 등록 현황
+function updateStatistics(){
+
+ if(!auth.currentUser)return;
+
+ let html="";
+
+ for(let c=1;c<=7;c++){
+  const count=Object.keys(allData[c]||{}).length;
+  html+=`<p>${c}반 : ${count}/28명 등록</p>`;
+ }
+
+ $("statistics").innerHTML=html;
+}
+
 window.goHome=goHome;
 window.goNumbers=goNumbers;
-window.showAdminLogin=showAdminLogin;
+window.showLogin=showLogin;
 window.login=login;
 window.logout=logout;
-window.saveParticipant=saveParticipant;
-window.deleteParticipant=deleteParticipant;
-window.drawWinner=drawWinner;
+window.saveNumbers=saveNumbers;
+window.deleteNumbers=deleteNumbers;
 
 initialize();
+
 </script>
 </body>
 </html>
