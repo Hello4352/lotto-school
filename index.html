@@ -176,7 +176,16 @@ hr{border:0;border-top:1px solid #39475c;margin:19px 0}
     <input class="numInput" type="number" min="1" max="45" inputmode="numeric" placeholder="숫자 5">
     <input class="numInput" type="number" min="1" max="45" inputmode="numeric" placeholder="숫자 6">
    </div>
-   <button class="primary" onclick="saveNumbers()">번호 저장하기</button>
+
+<button class="secondary" onclick="generateRandomNumbers()">
+자동 추첨 (1~45 중 6개)
+</button>
+
+<p class="small">
+자동 추첨으로 선택된 번호를 확인한 후 번호 저장하기를 눌러주세요.
+</p>
+
+<button class="primary" onclick="saveNumbers()">번호 저장하기</button>
    <button class="danger" onclick="deleteNumbers()">선택한 번호 삭제하기</button>
    <div id="studentStatistics" class="admin-info small">대상을 선택하세요.</div>
   </div>
@@ -708,6 +717,49 @@ async function migrateLegacyIfNeeded(){
  await remove(oldRef);
  newTargetData=migrated;legacyTargetData=null;studentData=migrated;usingLegacyData=false;
 }
+// 자동 추첨 기능
+function generateRandomNumbers(){
+
+    // 관리자 확인
+    if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID){
+        alert("관리자 로그인이 필요합니다.");
+        return;
+    }
+
+    // 대상 선택 확인
+    if(!activeTarget){
+        alert("먼저 학년, 반, 번호 또는 선생님을 선택하세요.");
+        return;
+    }
+
+    // 숫자 입력칸
+    const inputs=[...document.querySelectorAll(".numInput")];
+
+    if(inputs.length!==6){
+        alert("번호 입력칸을 찾을 수 없습니다.");
+        return;
+    }
+
+    // 1~45 숫자 생성
+    const pool=Array.from(
+        {length:45},
+        (_,i)=>i+1
+    );
+
+    // 중복 없이 섞기
+    for(let i=pool.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [pool[i],pool[j]]=[pool[j],pool[i]];
+    }
+
+    // 6개 선택 후 오름차순 정렬
+    const selected=pool.slice(0,6).sort((a,b)=>a-b);
+
+    // 입력칸에 표시
+    inputs.forEach((input,i)=>{
+        input.value=selected[i];
+    });
+}
 async function saveNumbers(){
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return;}
  if(!activeTarget){alert("번호를 등록할 대상을 선택하세요.");return;}
@@ -917,6 +969,7 @@ window.goBack=goBack;
 window.showLogin=showLogin;
 window.openTeacherList=openTeacherList;
 window.saveNumbers=saveNumbers;
+window.generateRandomNumbers=generateRandomNumbers;
 window.deleteNumbers=deleteNumbers;
 window.login=login;
 window.logout=logout;
