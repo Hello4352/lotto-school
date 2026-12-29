@@ -3,163 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
 <title>학교 번호 확인 시스템</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101522;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:28px 10px 18px}
-header h1{margin:0;font-size:27px}
-header p{color:#9ca8c0;font-size:14px}
-.container{max-width:650px;margin:auto;padding:15px}
-.panel{background:#1c2638;border:1px solid #303c52;border-radius:17px;padding:20px;margin-bottom:16px}
-h2{font-size:21px;margin:5px 0 15px}h3{font-size:18px;margin:5px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-button{border:0;border-radius:12px;padding:14px 8px;font-size:15px;font-weight:bold;color:white;background:#34445f;cursor:pointer}
-button:active{transform:scale(.97)}
-.class-btn{background:#405d9c}.number-btn{background:#303e57}
-.primary{background:#5278df;width:100%;margin-top:12px}
+:root{color-scheme:dark}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,"Noto Sans KR",sans-serif}
+header{text-align:center;padding:25px 10px 15px}
+header h1{margin:0;font-size:27px;letter-spacing:1px}
+header p{color:#9ca8c0;font-size:14px;margin:8px 0 0}
+.container{max-width:680px;margin:auto;padding:14px}
+.panel{background:#1c2638;border:1px solid #303c52;border-radius:17px;padding:18px;margin-bottom:15px}
+h2{font-size:21px;margin:4px 0 15px}
+h3{font-size:17px;margin:5px 0 12px}
+p{line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+button{border:0;border-radius:11px;padding:13px 8px;font-size:15px;font-weight:700;color:#fff;background:#34445f;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.class-btn{background:#405d9c;min-height:52px}
+.number-btn{background:#303e57;min-height:47px}
+.primary{background:#5278df;width:100%;margin-top:10px}
 .secondary{background:#46536b;width:100%;margin-top:10px}
 .danger{background:#a33d50;width:100%;margin-top:10px}
-.admin-btn{background:#674a94;width:100%;margin-top:25px}
+.admin-btn{background:#674a94;width:100%;margin-top:20px}
+.teacher-btn{background:#287b79}
 .hidden{display:none!important}
-input,select{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #45536a;background:#101a2a;color:white;font-size:16px}
-.ball-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:15px 0}
-.ball{width:42px;height:42px;display:flex;justify-content:center;align-items:center;border-radius:50%;background:#405f9e;font-size:16px;font-weight:bold}
-.ball.match{background:#23966e}.ball.bonus{background:#bd8733}
-.ball-input{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.status{color:#aab6cb;text-align:center;margin:15px 0}
-.small{font-size:13px;color:#aab6cb;line-height:1.6}
+ input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #45536a;background:#101a2a;color:#fff;font-size:16px;min-height:45px}
+label{display:block;color:#c4cee0;font-size:14px;margin:10px 0 3px}
+.ball-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.ball{width:40px;height:40px;display:flex;justify-content:center;align-items:center;border-radius:50%;background:#405f9e;font-size:15px;font-weight:bold}
+.ball.match{background:#23966e}
+.ball.bonus{background:#bd8733}
+.ball-input{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ball-input input{min-width:0;text-align:center;padding:10px 5px}
+.status{color:#aab6cb;text-align:center;margin:14px 0}
+.small{font-size:13px;color:#aab6cb;line-height:1.65}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.topbar h2{margin:5px 0}.topbar button{padding:10px 14px}
-.ticket-card{background:#26354b;border:1px solid #3a4c66;border-radius:13px;padding:13px;margin:12px 0}
+.topbar h2{margin:4px 0}
+.topbar button{padding:10px 14px;white-space:nowrap}
+.ticket-card{background:#26354b;border:1px solid #3a4c66;border-radius:13px;padding:13px;margin:11px 0}
 .ticket-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .rank{font-weight:bold;padding:6px 11px;border-radius:20px;background:#34445f;font-size:13px}
-.rank.win{background:#176c50}.rank.none{background:#5a4650}
-.result-note{text-align:center;color:#b8c5d9;font-size:13px}
+.rank.win{background:#176c50}
+.rank.none{background:#5a4650}
+.result-note{text-align:center;color:#b8c5d9;font-size:13px;margin:8px 0 2px}
 .admin-info{background:#26354b;padding:12px;border-radius:10px;margin-top:12px}
-.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.summary-item{background:#26354b;border:1px solid #3a4c66;border-radius:10px;padding:10px;text-align:center}
-.summary-item strong{display:block;font-size:20px;margin-top:5px}
-hr{border:0;border-top:1px solid #39475c;margin:20px 0}
-button:disabled{opacity:.5;cursor:not-allowed}
-.name-result{width:100%;margin:5px 0;text-align:left;background:#303e57}
-.inline-row{display:flex;gap:8px;align-items:center}
-.inline-row button{white-space:nowrap}
-@media(max-width:380px){.summary-grid{grid-template-columns:repeat(2,1fr)}}
+hr{border:0;border-top:1px solid #39475c;margin:19px 0}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1;min-width:0}
+.row button{flex:0 0 auto}
+.teacher-item{display:flex;align-items:center;gap:8px;background:#26354b;border:1px solid #3a4c66;border-radius:11px;padding:10px;margin:8px 0}
+.teacher-item .teacher-name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:bold}
+.teacher-item button{padding:9px 10px;font-size:13px}
+.teacher-item .select-teacher{background:#405d9c}
+.teacher-item .edit-teacher{background:#596b87}
+.teacher-item .delete-teacher{background:#a33d50}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stat{background:#1a2537;border:1px solid #3a4c66;border-radius:10px;padding:10px;text-align:center}
+.stat strong{display:block;font-size:21px;margin-top:4px}
+.stat span{font-size:12px;color:#b8c5d9}
+.muted-box{background:#172235;border:1px solid #34445f;padding:11px;border-radius:10px}
+.section-title{margin-top:4px}
+@media(max-width:420px){.container{padding:10px}.panel{padding:14px}.numbers{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.number-btn{padding:11px 4px;font-size:14px}.ball{width:36px;height:36px}.teacher-item{flex-wrap:wrap}.teacher-item .teacher-name{flex-basis:100%}.teacher-item button{flex:1}}
 </style>
 </head>
 <body>
-<header><h1>NUMBER SYSTEM</h1><p>학교 행사 번호 확인 시스템</p></header>
-<div class="container">
-
-<section id="home">
- <div class="panel">
-  <h2>참가 유형을 선택하세요</h2>
-  <div class="grid" id="gradeGrid"></div>
-  <button class="class-btn primary" onclick="openTeacherLookup()">선생님</button>
- </div>
- <button class="admin-btn" onclick="showLogin()">관리자 로그인</button>
-</section>
-
-<section id="classPage" class="hidden">
- <div class="panel">
-  <div class="topbar"><h2 id="gradeTitle">1학년</h2><button onclick="goHome()">뒤로</button></div>
-  <p class="small">반을 선택하세요.</p><div class="grid" id="classGrid"></div>
- </div>
-</section>
-
-<section id="numberPage" class="hidden">
- <div class="panel">
-  <div class="topbar"><h2 id="classTitle">1학년 1반</h2><button onclick="goClasses()">뒤로</button></div>
-  <p class="small">확인할 번호를 선택하세요.</p><div class="numbers" id="numberGrid"></div>
- </div>
-</section>
-
-<section id="teacherPage" class="hidden">
- <div class="panel">
-  <div class="topbar"><h2>선생님 이름 찾기</h2><button onclick="goHome()">뒤로</button></div>
-  <input id="teacherSearch" type="search" placeholder="선생님 이름 입력" oninput="renderTeacherSearch()">
-  <div id="teacherResults"></div>
-  <p class="small">이름을 검색한 뒤 본인 이름을 선택하세요.</p>
- </div>
-</section>
-
-<section id="detailPage" class="hidden">
- <div class="panel">
-  <div class="topbar"><h2 id="detailTitle">번호 확인</h2><button onclick="goBackFromDetail()">뒤로</button></div>
-  <div id="winningInfo"></div><div id="detailResult"><p class="status">번호를 불러오는 중입니다.</p></div>
- </div>
-</section>
-
-<section id="loginPage" class="hidden">
- <div class="panel">
-  <h2>관리자 로그인</h2>
-  <input id="email" type="email" placeholder="관리자 이메일">
-  <input id="password" type="password" placeholder="비밀번호">
-  <button class="primary" onclick="login()">로그인</button>
-  <button class="secondary" onclick="goHome()">뒤로</button>
- </div>
-</section>
-
-<section id="adminPage" class="hidden">
- <div class="panel">
-  <div class="topbar"><h2>관리자 페이지</h2><button onclick="logout()">로그아웃</button></div>
-  <h3>등록 대상 선택</h3>
-  <select id="adminType"><option value="student">학생</option><option value="teacher">선생님</option></select>
-  <div id="adminStudentFields">
-   <label>학년</label><select id="adminGrade"></select>
-   <label>반</label><select id="adminClass"></select>
-   <label>학생 번호</label><select id="adminSlot"></select>
+<header>
+ <div class="container">
+ <!-- 시작 화면 -->
+ <section id="homePage">
+  <div class="panel">
+   <h2>참여 대상을 선택하세요</h2>
+   <div class="grid" id="gradeGrid"></div>
+   <button class="class-btn teacher-btn" style="width:100%;margin-top:10px" onclick="openTeacherList()">선생님</button>
   </div>
-  <div id="adminTeacherFields" class="hidden">
-   <label>선생님 이름 선택</label><select id="adminTeacherSelect"></select>
-   <label>선생님 이름 추가</label>
-   <div class="inline-row"><input id="newTeacherName" placeholder="선생님 이름"><button onclick="addTeacher()">추가</button></div>
-  </div>
-  <label>등록된 번호 세트 선택</label><select id="ticketSelect"></select>
-  <p class="small">새 번호 세트를 선택하면 추가 등록됩니다. 기존 번호 세트를 선택하면 수정하거나 삭제할 수 있습니다.</p>
-  <div class="ball-input">
-   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 1">
-   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 2">
-   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 3">
-   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 4">
-   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 5">
-   <input class="numInput" type="number" min="1" max="45" placeholder="숫자 6">
-  </div>
-  <button class="primary" onclick="saveNumbers()">번호 저장하기</button>
-  <button class="danger" onclick="deleteNumbers()">선택한 번호 삭제하기</button>
-  <div id="studentStatistics" class="admin-info small">선택 대상 정보를 불러오는 중입니다.</div>
- </div>
+  <button class="admin-btn" onclick="showLogin()">관리자 로그인</button>
+ </section>
 
- <div class="panel">
-  <h3>당첨 번호 입력</h3>
-  <p class="small">당첨 번호 6개와 보너스 번호를 입력하세요. 저장하면 전체 번호 세트의 등수가 자동으로 계산됩니다.</p>
-  <div class="ball-input">
-   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 1">
-   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 2">
-   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 3">
-   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 4">
-   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 5">
-   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 6">
+ <!-- 학년의 반 선택 -->
+ <section id="classPage" class="hidden">
+  <div class="panel">
+   <div class="topbar"><h2 id="classPageTitle">1학년</h2><button onclick="goBack()">뒤로</button></div>
+   <p class="small">반을 선택하세요.</p>
+   <div class="grid" id="classGrid"></div>
   </div>
-  <label>보너스 번호</label><input id="bonusInput" type="number" min="1" max="45" placeholder="보너스 번호">
-  <button class="primary" onclick="saveWinningNumbers()">당첨 번호 저장 및 결과 발표</button>
-  <button class="danger" onclick="deleteWinningNumbers()">당첨 번호 삭제</button>
-  <div id="winningStatus" class="admin-info small">아직 당첨 번호가 입력되지 않았습니다.</div>
- </div>
+ </section>
 
- <div class="panel">
-  <h3>전체 당첨 통계</h3>
-  <p class="small">전체 학생과 선생님의 번호 세트를 기준으로 계산합니다. 당첨 번호를 저장한 뒤 통계를 새로고침하세요.</p>
-  <button class="primary" onclick="refreshGlobalStatistics()">전체 통계 새로고침</button>
-  <div id="globalStatistics" class="summary-grid">
-   <div class="summary-item">1등<strong>-</strong></div><div class="summary-item">2등<strong>-</strong></div><div class="summary-item">3등<strong>-</strong></div>
-   <div class="summary-item">4등<strong>-</strong></div><div class="summary-item">5등<strong>-</strong></div><div class="summary-item">낙첨<strong>-</strong></div>
+ <!-- 학생 번호 선택 -->
+ <section id="numberPage" class="hidden">
+  <div class="panel">
+   <div class="topbar"><h2 id="numberPageTitle">1학년 1반</h2><button onclick="goBack()">뒤로</button></div>
+   <p class="small">확인할 번호를 선택하세요. 1번부터 35번까지 있습니다.</p>
+   <div class="numbers" id="numberGrid"></div>
   </div>
-  <div id="globalStatsNote" class="small">당첨 번호를 입력한 뒤 통계를 계산하세요.</div>
- </div>
-</section>
+ </section>
+
+ <!-- 학생 결과 -->
+ <section id="detailPage" class="hidden">
+  <div class="panel">
+   <div class="topbar"><h2 id="detailTitle">1학년 1반 1번</h2><button onclick="goBack()">뒤로</button></div>
+   <div id="winningInfo"></div>
+   <div id="detailSummary"></div>
+   <div id="detailResult"><p class="status">번호를 불러오는 중입니다.</p></div>
+  </div>
+ </section>
+
+ <!-- 선생님 이름 검색 -->
+ <section id="teacherListPage" class="hidden">
+  <div class="panel">
+   <div class="topbar"><h2>선생님 찾기</h2><button onclick="goBack()">뒤로</button></div>
+   <p class="small">선생님 이름을 검색한 뒤 선택하세요.</p>
+   <input id="teacherSearch" type="search" placeholder="선생님 이름 검색" oninput="renderTeacherDirectory()">
+   <div id="teacherDirectory"><p class="status">선생님 목록을 불러오는 중입니다.</p></div>
+  </div>
+ </section>
+
+ <!-- 선생님 결과 -->
+ <section id="teacherDetailPage" class="hidden">
+  <div class="panel">
+   <div class="topbar"><h2 id="teacherDetailTitle">선생님</h2><button onclick="goBack()">뒤로</button></div>
+   <div id="teacherWinningInfo"></div>
+   <div id="teacherDetailSummary"></div>
+   <div id="teacherDetailResult"><p class="status">번호를 불러오는 중입니다.</p></div>
+  </div>
+ </section>
+
+ <!-- 관리자 로그인 -->
+ <section id="loginPage" class="hidden">
+  <div class="panel">
+   <div class="topbar"><h2>관리자 로그인</h2><button onclick="goBack()">뒤로</button></div>
+   <input id="email" type="email" autocomplete="username" placeholder="관리자 이메일">
+   <input id="password" type="password" autocomplete="current-password" placeholder="비밀번호">
+   <button class="primary" onclick="login()">로그인</button>
+  </div>
+ </section>
+
+ <!-- 관리자 페이지 -->
+ <section id="adminPage" class="hidden">
+  <div class="panel">
+   <div class="topbar"><h2>관리자 페이지</h2><button onclick="logout()">로그아웃</button></div>
+   <h3 class="section-title">번호 등록 및 수정</h3>
+   <label for="adminTargetType">등록 대상</label>
+   <select id="adminTargetType">
+    <option value="student">학생</option>
+    <option value="teacher">선생님</option>
+   </select>
+
+   <div id="adminStudentFields">
+    <label for="adminGrade">학년 선택</label>
+    <select id="adminGrade"></select>
+    <label for="adminClass">반 선택</label>
+    <select id="adminClass"></select>
+    <label for="adminSlot">번호 선택</label>
+    <select id="adminSlot"></select>
+   </div>
+
+   <div id="adminTeacherFields" class="hidden">
+    <label for="adminTeacherSelect">선생님 선택</label>
+    <select id="adminTeacherSelect"><option value="">선생님을 먼저 등록하세요.</option></select>
+   </div>
+
+   <label for="ticketSelect">등록된 번호 세트 선택</label>
+   <select id="ticketSelect"><option value="new">＋ 새 번호 세트 등록</option></select>
+   <p class="small">새 번호 세트를 선택하면 추가 등록됩니다. 기존 번호 세트를 선택하면 해당 번호를 수정하거나 삭제할 수 있습니다.</p>
+    <div class="ball-input">
+    <input class="numInput" type="number" min="1" max="45" inputmode="numeric" placeholder="숫자 1">
+    <input class="numInput" type="number" min="1" max="45" inputmode="numeric" placeholder="숫자 2">
+    <input class="numInput" type="number" min="1" max="45" inputmode="numeric" placeholder="숫자 3">
+    <input class="numInput" type="number" min="1" max="45" inputmode="numeric" placeholder="숫자 4">
+    <input class="numInput" type="number" min="1" max="45" inputmode="numeric" placeholder="숫자 5">
+    <input class="numInput" type="number" min="1" max="45" inputmode="numeric" placeholder="숫자 6">
+   </div>
+   <button class="primary" onclick="saveNumbers()">번호 저장하기</button>
+   <button class="danger" onclick="deleteNumbers()">선택한 번호 삭제하기</button>
+   <div id="studentStatistics" class="admin-info small">대상을 선택하세요.</div>
+  </div>
+
+  <div class="panel">
+   <h3>선생님 이름 관리</h3>
+   <p class="small">선생님 이름을 추가하거나 기존 이름을 수정·삭제할 수 있습니다. 이름을 수정해도 해당 선생님의 번호 세트는 유지됩니다. 삭제하면 해당 선생님의 번호 세트도 함께 삭제됩니다.</p>
+   <label for="teacherNameInput">선생님 이름</label>
+   <input id="teacherNameInput" type="text" maxlength="30" placeholder="예: 홍길동 선생님">
+   <button id="saveTeacherNameButton" class="primary" onclick="saveTeacherName()">선생님 이름 추가</button>
+   <button id="cancelTeacherEditButton" class="secondary hidden" onclick="cancelTeacherEdit()">수정 취소</button>
+   <div id="teacherManageList" class="admin-info"><p class="small">선생님 목록을 불러오는 중입니다.</p></div>
+  </div>
+
+  <div class="panel">
+   <h3>당첨 번호 입력</h3>
+   <p class="small">당첨 번호 6개와 보너스 번호를 입력하세요. 저장하면 등록된 모든 번호 세트의 등수가 자동으로 계산됩니다.</p>
+   <div class="ball-input">
+    <input class="winningInput" type="number" min="1" max="45" inputmode="numeric" placeholder="당첨 1">
+    <input class="winningInput" type="number" min="1" max="45" inputmode="numeric" placeholder="당첨 2">
+    <input class="winningInput" type="number" min="1" max="45" inputmode="numeric" placeholder="당첨 3">
+    <input class="winningInput" type="number" min="1" max="45" inputmode="numeric" placeholder="당첨 4">
+    <input class="winningInput" type="number" min="1" max="45" inputmode="numeric" placeholder="당첨 5">
+    <input class="winningInput" type="number" min="1" max="45" inputmode="numeric" placeholder="당첨 6">
+   </div>
+   <label for="bonusInput">보너스 번호</label>
+   <input id="bonusInput" type="number" min="1" max="45" inputmode="numeric" placeholder="보너스 번호">
+   <button class="primary" onclick="saveWinningNumbers()">당첨 번호 저장 및 결과 발표</button>
+   <button class="danger" onclick="deleteWinningNumbers()">당첨 번호 삭제</button>
+   <div id="winningStatus" class="admin-info small">아직 당첨 번호가 입력되지 않았습니다.</div>
+  </div>
+
+  <div class="panel">
+   <div class="topbar"><h3>전체 당첨 통계</h3><button onclick="computeGlobalStats()">새로고침</button></div>
+   <p class="small">1~3학년 학생과 등록된 선생님의 모든 번호 세트를 기준으로 계산합니다.</p>
+   <div id="globalStatistics" class="admin-info"><p class="small">당첨 번호를 입력하면 통계가 표시됩니다.</p></div>
+  </div>
+ </section>
 </div>
 
 <script type="module">
@@ -177,143 +232,701 @@ const firebaseConfig={
  appId:"1:718316783022:web:5511f0f693f01b8013343f",
  measurementId:"G-67BQN2ZCW6"
 };
-const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app);
-const $=id=>document.getElementById(id);
-let currentGrade=1,currentClass=1,currentSlot=1,currentTeacherId=null,currentTeacherName="";
-let studentData={},legacyData=null,winningData=null,teacherNames={};
-let stopListeners=[],activeMode="",activeType="student",adminTarget={type:"student",grade:"1",classNo:"1",slotNo:"1",teacherId:""};
-const ADMIN_UID="dJ7N5gD48GUTc0Fj5FtlIHFSRh22";
 
-function show(id){["home","classPage","numberPage","teacherPage","detailPage","loginPage","adminPage"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
-function stopWatchingStudent(){stopListeners.forEach(fn=>fn());stopListeners=[];activeMode=""}
-function makeOptions(el,start,end,suffix){el.innerHTML="";for(let i=start;i<=end;i++){const o=document.createElement("option");o.value=String(i);o.textContent=i+suffix;el.appendChild(o)}}
-function initialize(){
- for(let g=1;g<=3;g++){const b=document.createElement("button");b.className="class-btn";b.textContent=g+"학년";b.onclick=()=>openGrade(g);$("gradeGrid").appendChild(b)}
- makeOptions($("adminGrade"),1,3,"학년");makeOptions($("adminClass"),1,7,"반");makeOptions($("adminSlot"),1,35,"번");
- $("adminType").onchange=()=>{const t=$("adminType").value;$("adminStudentFields").classList.toggle("hidden",t!=="student");$("adminTeacherFields").classList.toggle("hidden",t!=="teacher");startAdminWatch()};
- ["adminGrade","adminClass","adminSlot","adminTeacherSelect"].forEach(id=>$(id).onchange=()=>startAdminWatch());
- $("ticketSelect").onchange=loadAdminEntry;
- onValue(ref(db,"teacherNames"),snap=>{teacherNames=snap.val()||{};renderTeacherSearch();populateTeacherSelect()});
- onValue(ref(db,"draw"),snap=>{winningData=snap.val()||null;if(!$("detailPage").classList.contains("hidden"))renderStudentDetail();if(auth.currentUser)loadWinningInputs()});
+const ADMIN_UID="dJ7N5gD48GUTc0Fj5FtlIHFSRh22";
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+const auth=getAuth(app);
+const $=id=>document.getElementById(id);
+
+let currentPage="homePage";
+let pageStack=[];
+let suppressPopState=false;
+let currentGrade=1;
+let currentClass=1;
+let currentSlot=1;
+let currentTeacherId="";
+let currentTeacherName="";
+let teacherNames={};
+let winningData=null;
+let activeMode="";
+let activeTarget=null;
+let newTargetData=null;
+let legacyTargetData=null;
+let studentData={};
+let usingLegacyData=false;
+let targetUnsubscribers=[];
+let watchToken=0;
+let teacherNamesUnsubscribe=null;
+let editingTeacherId=null;
+
+const PAGES=["homePage","classPage","numberPage","detailPage","teacherListPage","teacherDetailPage","loginPage","adminPage"];
+
+// 화면 표시 및 이동을 한곳에서 관리해 모든 뒤로가기 버튼의 동작을 통일한다.
+function renderPage(page){
+ PAGES.forEach(id=>$(id).classList.toggle("hidden",id!==page));
+ currentPage=page;
+ onRouteChanged(page);
 }
-function openGrade(g){stopWatchingStudent();currentGrade=g;$("gradeTitle").textContent=g+"학년";$("classGrid").innerHTML="";for(let c=1;c<=7;c++){const b=document.createElement("button");b.className="class-btn";b.textContent=c+"반";b.onclick=()=>openClass(c);$("classGrid").appendChild(b)}show("classPage")}
-function goClasses(){openGrade(currentGrade)}
-function openClass(c){stopWatchingStudent();currentClass=c;$("classTitle").textContent=currentGrade+"학년 "+c+"반";$("numberGrid").innerHTML="";for(let n=1;n<=35;n++){const b=document.createElement("button");b.className="number-btn";b.textContent=n+"번";b.onclick=()=>openStudentDetail(n);$("numberGrid").appendChild(b)}show("numberPage")}
-function goHome(){stopWatchingStudent();show("home")}
-function goBackFromDetail(){if(activeType==="teacher")show("teacherPage");else show("numberPage")}
-function openStudentDetail(slot){currentSlot=slot;activeType="student";$("detailTitle").textContent=`${currentGrade}학년 ${currentClass}반 ${slot}번`;openDetailWatch(`entries/students/${currentGrade}/${currentClass}/${slot}`,currentGrade===1?`participants/${currentClass}/${slot}`:null)}
-function openTeacherLookup(){stopWatchingStudent();$("teacherSearch").value="";renderTeacherSearch();show("teacherPage")}
-function renderTeacherSearch(){
- const q=$("teacherSearch").value.trim().toLowerCase(),area=$("teacherResults");area.innerHTML="";
- const entries=Object.entries(teacherNames).filter(([id,v])=>v&&String(v.name||v).toLowerCase().includes(q)).sort((a,b)=>String(a[1].name||a[1]).localeCompare(String(b[1].name||b[1]),"ko"));
- if(!entries.length){area.textContent=q?"검색 결과가 없습니다.":"등록된 선생님이 없습니다.";return}
- entries.forEach(([id,v])=>{const name=String(v.name||v);const b=document.createElement("button");b.className="name-result";b.textContent=name;b.onclick=()=>{currentTeacherId=id;currentTeacherName=name;activeType="teacher";$("detailTitle").textContent="선생님 · "+name;openDetailWatch(`entries/teachers/${id}`,null)};area.appendChild(b)})
+function navigate(page,{reset=false}={}){
+ if(reset){pageStack=[];}
+ else if(currentPage!==page){pageStack.push(currentPage);}
+ renderPage(page);
+ try{
+  if(reset) history.replaceState({numberSystem:true,page},"",`#${page}`);
+  else history.pushState({numberSystem:true,page},"",`#${page}`);
+ }catch(error){console.warn("브라우저 이동 기록을 저장하지 못했습니다.",error);}
 }
-function openDetailWatch(path,legacyPath){
- stopWatchingStudent();activeMode="student";studentData={};legacyData=null;
- $("detailResult").innerHTML='<p class="status">번호를 불러오는 중입니다.</p>';show("detailPage");
- stopListeners.push(onValue(ref(db,path),snap=>{studentData=snap.val()||{};renderStudentDetail()}));
- if(legacyPath)stopListeners.push(onValue(ref(db,legacyPath),snap=>{legacyData=snap.val();if(!Object.keys(studentData||{}).length)renderStudentDetail()}));
-}
-function getTickets(data=studentData){
- if(Array.isArray(data))return [{id:"legacy",numbers:data}];
- if(!data||typeof data!=="object")return [];
- return Object.entries(data).map(([id,numbers])=>({id,numbers:Array.isArray(numbers)?numbers:[]})).filter(t=>t.numbers.length===6);
-}
-function getCurrentTickets(){const fresh=getTickets();if(fresh.length)return fresh;return getTickets(legacyData)}
-function getRank(numbers){
- if(!winningData||!Array.isArray(numbers))return null;
- const winning=(winningData.numbers||[]).map(Number),bonus=Number(winningData.bonus);
- const matches=numbers.map(Number).filter(n=>winning.includes(n)).length,bonusMatch=numbers.map(Number).includes(bonus);
- let rank="낙첨";if(matches===6)rank="1등";else if(matches===5&&bonusMatch)rank="2등";else if(matches===5)rank="3등";else if(matches===4)rank="4등";else if(matches===3)rank="5등";
- return {rank,matches,bonusMatch};
-}
-function makeBall(number,isMatch,isBonus){const b=document.createElement("div");b.className="ball";if(isMatch)b.classList.add("match");else if(isBonus)b.classList.add("bonus");b.textContent=number;return b}
-function renderWinningInfo(){
- const area=$("winningInfo");area.innerHTML="";
- if(!winningData){const p=document.createElement("p");p.className="result-note";p.textContent="아직 당첨 번호가 발표되지 않았습니다.";area.appendChild(p);return}
- const p=document.createElement("p");p.className="small";p.textContent="당첨 번호 (마지막 공은 보너스)";area.appendChild(p);
- const row=document.createElement("div");row.className="ball-row";(winningData.numbers||[]).forEach(n=>row.appendChild(makeBall(n,false,false)));row.appendChild(makeBall(winningData.bonus,false,true));area.appendChild(row);
-}
-function renderStudentDetail(){
- renderWinningInfo();const result=$("detailResult");result.innerHTML="";const tickets=getCurrentTickets();
- if(!tickets.length){const p=document.createElement("p");p.className="status";p.textContent="아직 등록된 번호가 없습니다.";result.appendChild(p);return}
- const summary=document.createElement("div");summary.className="admin-info";
- const ranks={"1등":0,"2등":0,"3등":0,"4등":0,"5등":0,"낙첨":0};
- tickets.forEach(t=>{const r=getRank(t.numbers);if(r)ranks[r.rank]++});
- const summaryTitle=document.createElement("strong");summaryTitle.textContent="내 당첨 결과";summary.appendChild(summaryTitle);
- const grid=document.createElement("div");grid.className="summary-grid";
- Object.entries(ranks).forEach(([name,count])=>{const item=document.createElement("div");item.className="summary-item";item.textContent=name;const strong=document.createElement("strong");strong.textContent=winningData?count+"개":"-";item.appendChild(strong);grid.appendChild(item)});
- summary.appendChild(grid);const total=document.createElement("p");total.className="small";total.textContent="등록 번호 세트 "+tickets.length+"개";summary.appendChild(total);result.appendChild(summary);
- tickets.forEach((ticket,index)=>{
-  const card=document.createElement("div");card.className="ticket-card";const head=document.createElement("div");head.className="ticket-head";
-  const title=document.createElement("strong");title.textContent=(index+1)+"번 번호 세트";head.appendChild(title);
-  const rd=getRank(ticket.numbers),badge=document.createElement("span");badge.className="rank";
-  badge.textContent=rd?rd.rank:"추첨 전";if(rd)badge.classList.add(rd.rank==="낙첨"?"none":"win");head.appendChild(badge);card.appendChild(head);
-  const row=document.createElement("div");row.className="ball-row";ticket.numbers.forEach(n=>{const num=Number(n),hit=winningData&&(winningData.numbers||[]).map(Number).includes(num),bonus=winningData&&Number(winningData.bonus)===num;row.appendChild(makeBall(num,hit,bonus))});card.appendChild(row);
-  if(rd){const note=document.createElement("p");note.className="result-note";note.textContent=`일치한 당첨 번호 ${rd.matches}개${rd.rank==="2등"?" · 보너스 번호 일치":""}`;card.appendChild(note)}result.appendChild(card)
- })
-}
-function showLogin(){stopWatchingStudent();show("loginPage")}
-async function login(){const email=$("email").value.trim(),password=$("password").value;if(!email||!password){alert("이메일과 비밀번호를 입력하세요.");return}try{const cred=await signInWithEmailAndPassword(auth,email,password);if(cred.user.uid!==ADMIN_UID){await signOut(auth);alert("관리자 권한이 없는 계정입니다.");return}show("adminPage");populateTeacherSelect();startAdminWatch();loadWinningInputs()}catch(e){alert("로그인 실패: 이메일과 비밀번호를 확인하세요.")}}
-async function logout(){stopWatchingStudent();await signOut(auth);show("home")}
-onAuthStateChanged(auth,user=>{if(user&&user.uid!==ADMIN_UID){signOut(auth);return}if(!user&&!$("adminPage").classList.contains("hidden")){stopWatchingStudent();show("home")}});
-function populateTeacherSelect(){const s=$("adminTeacherSelect"),old=s.value;s.innerHTML="";Object.entries(teacherNames).forEach(([id,v])=>{const o=document.createElement("option");o.value=id;o.textContent=String(v.name||v);s.appendChild(o)});if([...s.options].some(o=>o.value===old))s.value=old}
-async function addTeacher(){if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;const name=$("newTeacherName").value.trim();if(!name){alert("선생님 이름을 입력하세요.");return}const exists=Object.values(teacherNames).some(v=>String(v.name||v).trim()===name);if(exists){alert("이미 등록된 이름입니다.");return}try{const r=push(ref(db,"teacherNames"));await set(r,{name});$("newTeacherName").value="";alert("선생님이 추가되었습니다.");$("adminType").value="teacher";$("adminStudentFields").classList.add("hidden");$("adminTeacherFields").classList.remove("hidden");startAdminWatch()}catch(e){alert("선생님 추가 실패: "+e.message)}}
-function getAdminPath(){if($("adminType").value==="teacher"){const id=$("adminTeacherSelect").value;if(!id)return null;return `entries/teachers/${id}`}return `entries/students/${$("adminGrade").value}/${$("adminClass").value}/${$("adminSlot").value}`}
-function startAdminWatch(){if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;const path=getAdminPath();if(!path){studentData={};populateTicketOptions();return}adminTarget=$("adminType").value==="teacher"?{type:"teacher",teacherId:$("adminTeacherSelect").value}:{type:"student",grade:$("adminGrade").value,classNo:$("adminClass").value,slotNo:$("adminSlot").value};watchAdminPath(path)}
-function watchAdminPath(path){
- stopWatchingStudent();activeMode="admin";studentData={};legacyData=null;
- stopListeners.push(onValue(ref(db,path),snap=>{studentData=snap.val()||{};populateTicketOptions();updateStudentStatistics()}));
- if(adminTarget.type==="student"&&adminTarget.grade==="1"){
-  const oldPath=`participants/${adminTarget.classNo}/${adminTarget.slotNo}`;
-  stopListeners.push(onValue(ref(db,oldPath),snap=>{legacyData=snap.val();if(!getTickets(studentData).length){populateTicketOptions();updateStudentStatistics()}}));
+function goBack(){
+ if(pageStack.length===0){
+  if(currentPage!=="homePage")navigate("homePage",{reset:true});
+  return;
+ }
+ // 브라우저/안드로이드 뒤로가기 기록이 있을 때 popstate가 화면 이동을 담당한다.
+if(history.state&&history.state.numberSystem){
+  history.back();
+ }else{
+  const previous=pageStack.pop();
+  renderPage(previous);
  }
 }
-function getAdminTickets(){const current=getTickets(studentData);return current.length?current:getTickets(legacyData)}
-function populateTicketOptions(){if(!auth.currentUser)return;const s=$("ticketSelect"),previous=s.value,tickets=getAdminTickets();s.innerHTML="";const fresh=document.createElement("option");fresh.value="new";fresh.textContent="＋ 새 번호 세트 등록";s.appendChild(fresh);tickets.forEach((t,i)=>{const o=document.createElement("option");o.value=t.id;o.textContent=(i+1)+"번 세트";s.appendChild(o)});s.value=[...s.options].some(o=>o.value===previous)?previous:"new";loadAdminEntry()}
-function loadAdminEntry(){if(!auth.currentUser)return;const id=$("ticketSelect").value,t=getAdminTickets().find(x=>x.id===id),nums=t?.numbers||[];document.querySelectorAll(".numInput").forEach((input,i)=>input.value=nums[i]??"")}
-function updateStudentStatistics(){const count=getAdminTickets().length;let label;if(adminTarget.type==="teacher"){label=`선생님 ${teacherNames[adminTarget.teacherId]?.name||""}`}else{label=`${adminTarget.grade}학년 ${adminTarget.classNo}반 ${adminTarget.slotNo}번`}$("studentStatistics").textContent=label+" : "+count+"세트 등록됨"}
+window.addEventListener("popstate",()=>{
+ if(suppressPopState){suppressPopState=false;return;}
+ if(pageStack.length){
+  const previous=pageStack.pop();
+  renderPage(previous);
+ }else{
+  renderPage("homePage");
+ }
+});
+function onRouteChanged(page){
+ if(page!=="detailPage"&&page!=="teacherDetailPage"&&page!=="adminPage")stopWatchingTarget();
+ if(page==="homePage")stopWatchingTarget();
+}
+
+function makeOptions(element,start,end,suffix){
+ element.innerHTML="";
+ for(let i=start;i<=end;i++){
+  const option=document.createElement("option");
+  option.value=String(i);
+  option.textContent=i+suffix;
+  element.appendChild(option);
+ }
+}
+function initialize(){
+ const gradeGrid=$("gradeGrid");
+ for(let grade=1;grade<=3;grade++){
+  const button=document.createElement("button");
+  button.className="class-btn";
+  button.textContent=grade+"학년";
+  button.onclick=()=>openGrade(grade);
+  gradeGrid.appendChild(button);
+ }
+ makeOptions($("adminGrade"),1,3,"학년");
+ makeOptions($("adminClass"),1,7,"반");
+ makeOptions($("adminSlot"),1,35,"번");
+ $("adminTargetType").addEventListener("change",changeAdminTargetType);
+ ["adminGrade","adminClass","adminSlot","adminTeacherSelect"].forEach(id=>$(id).addEventListener("change",startAdminWatch));
+ $("ticketSelect").addEventListener("change",loadAdminEntry);
+ startTeacherNamesListener();
+ startWinningNumbersListener();
+ history.replaceState({numberSystem:true,page:"homePage"},"", "#homePage");
+}
+
+function openGrade(grade){
+ currentGrade=grade;
+ $("classPageTitle").textContent=grade+"학년";
+ const grid=$("classGrid");
+ grid.innerHTML="";
+ for(let classNo=1;classNo<=7;classNo++){
+  const button=document.createElement("button");
+  button.className="class-btn";
+  button.textContent=classNo+"반";
+  button.onclick=()=>openClass(classNo);
+  grid.appendChild(button);
+ }
+ navigate("classPage");
+}
+function openClass(classNo){
+ currentClass=classNo;
+ $("numberPageTitle").textContent=`${currentGrade}학년 ${classNo}반`;
+ const grid=$("numberGrid");
+ grid.innerHTML="";
+ for(let slot=1;slot<=35;slot++){
+  const button=document.createElement("button");
+  button.className="number-btn";
+  button.textContent=slot+"번";
+  button.onclick=()=>openStudentDetail(slot);
+  grid.appendChild(button);
+ }
+ navigate("numberPage");
+}
+function openStudentDetail(slotNo){
+ currentSlot=slotNo;
+ $("detailTitle").textContent=`${currentGrade}학년 ${currentClass}반 ${slotNo}번`;
+ $("detailResult").innerHTML='<p class="status">번호를 불러오는 중입니다.</p>';
+ $("detailSummary").innerHTML="";
+ navigate("detailPage");
+ watchTarget({type:"student",grade:String(currentGrade),classNo:String(currentClass),slotNo:String(slotNo)},"student");
+}
+
+// 선생님 이름 목록은 작은 데이터이므로 공통으로 실시간 감시한다.
+function startTeacherNamesListener(){
+ if(teacherNamesUnsubscribe)return;
+ teacherNamesUnsubscribe=onValue(ref(db,"teacherNames"),snapshot=>{
+  teacherNames=snapshot.val()||{};
+  renderTeacherDirectory();
+  renderTeacherManageList();
+  populateAdminTeacherSelect();
+ },error=>{
+  console.error("선생님 목록 읽기 오류:",error);
+  $("teacherDirectory").innerHTML='<p class="status">선생님 목록을 불러오지 못했습니다.</p>';
+ });
+}
+function openTeacherList(){
+ $("teacherSearch").value="";
+ renderTeacherDirectory();
+ navigate("teacherListPage");
+}
+function renderTeacherDirectory(){
+ const area=$("teacherDirectory");
+ const query=$("teacherSearch").value.trim().toLowerCase();
+ area.innerHTML="";
+ const list=Object.entries(teacherNames)
+  .filter(([,name])=>typeof name==="string"&&name.trim())
+  .sort((a,b)=>a[1].localeCompare(b[1],"ko"))
+  .filter(([,name])=>name.toLowerCase().includes(query));
+ if(list.length===0){
+  const p=document.createElement("p");p.className="status";
+  p.textContent=Object.keys(teacherNames).length?"검색 결과가 없습니다.":"등록된 선생님이 없습니다.";
+  area.appendChild(p);return;
+ }
+ list.forEach(([id,name])=>{
+  const button=document.createElement("button");
+  button.className="class-btn";
+  button.style.width="100%";
+  button.style.margin="5px 0";
+  button.textContent=name;
+  button.onclick=()=>openTeacherDetail(id,name);
+  area.appendChild(button);
+ });
+}
+function openTeacherDetail(id,name){
+ currentTeacherId=id;
+ currentTeacherName=name;
+ $("teacherDetailTitle").textContent=name;
+ $("teacherDetailResult").innerHTML='<p class="status">번호를 불러오는 중입니다.</p>';
+ $("teacherDetailSummary").innerHTML="";
+ navigate("teacherDetailPage");
+ watchTarget({type:"teacher",teacherId:id,teacherName:name},"teacher");
+}
+
+function getStudentNewPath(target){
+ return `entries/students/${target.grade}/${target.classNo}/${target.slotNo}`;
+}
+function getStudentLegacyPath(target){
+ return `participants/${target.classNo}/${target.slotNo}`;
+}
+function getTargetPath(target){
+ return target.type==="teacher"
+  ?`entries/teachers/${target.teacherId}`
+  :getStudentNewPath(target);
+}
+function stopWatchingTarget(){
+ watchToken++;
+ targetUnsubscribers.forEach(unsubscribe=>{try{unsubscribe();}catch(error){console.warn(error);}});
+ targetUnsubscribers=[];
+ activeMode="";
+ activeTarget=null;
+ newTargetData=null;
+ legacyTargetData=null;
+ studentData={};
+ usingLegacyData=false;
+}
+function watchTarget(target,mode){
+ stopWatchingTarget();
+ const token=watchToken;
+ activeMode=mode;
+ activeTarget=target;
+ const newRef=ref(db,getTargetPath(target));
+ targetUnsubscribers.push(onValue(newRef,snapshot=>{
+  if(token!==watchToken)return;
+  newTargetData=snapshot.val();
+  updateActiveStudentData();
+  renderActiveTarget();
+ },error=>showReadError(error)));
+ if(target.type==="student"&&target.grade==="1"){
+  const oldRef=ref(db,getStudentLegacyPath(target));
+  targetUnsubscribers.push(onValue(oldRef,snapshot=>{
+   if(token!==watchToken)return;
+   legacyTargetData=snapshot.val();
+   updateActiveStudentData();
+   renderActiveTarget();
+  },error=>console.warn("기존 데이터 읽기 오류:",error)));
+ }
+}
+function showReadError(error){
+ console.error(error);
+ const message="번호 데이터를 불러오지 못했습니다. Firebase 규칙을 확인하세요.";
+ if(activeMode==="admin")$("studentStatistics").textContent=message;
+ else if(activeMode==="teacher")$("teacherDetailResult").innerHTML=`<p class="status">${message}</p>`;
+ else $("detailResult").innerHTML=`<p class="status">${message}</p>`;
+}
+function updateActiveStudentData(){
+ const newCount=getTickets(newTargetData).length;
+ const legacyCount=getTickets(legacyTargetData).length;
+ usingLegacyData=newCount===0&&legacyCount>0;
+ studentData=usingLegacyData?legacyTargetData:(newTargetData||{});
+}
+function renderActiveTarget(){
+ if(activeMode==="student")renderStudentDetail();
+ if(activeMode==="teacher")renderTeacherDetail();
+ if(activeMode==="admin"){
+  populateTicketOptions();
+  updateStudentStatistics();
+ }
+}
+function getTickets(data=studentData){
+ if(!data)return [];
+ if(Array.isArray(data))return data.length===6?[{id:"legacy",numbers:data}]:[];
+ if(typeof data!=="object")return [];
+ return Object.entries(data)
+  .map(([id,numbers])=>({id,numbers:Array.isArray(numbers)?numbers:[]}))
+  .filter(ticket=>ticket.numbers.length===6&&ticket.numbers.every(n=>Number.isInteger(Number(n))&&Number(n)>=1&&Number(n)<=45));
+}
+function getRank(numbers){
+ if(!winningData||!Array.isArray(numbers))return null;
+ const winning=winningData.numbers.map(Number);
+ const bonus=Number(winningData.bonus);
+ const selected=numbers.map(Number);
+ const matches=selected.filter(number=>winning.includes(number)).length;
+ const bonusMatch=selected.includes(bonus);
+ let rank="낙첨";
+ if(matches===6)rank="1등";
+ else if(matches===5&&bonusMatch)rank="2등";
+ else if(matches===5)rank="3등";
+ else if(matches===4)rank="4등";
+ else if(matches===3)rank="5등";
+ return {rank,matches,bonusMatch};
+}
+function makeBall(number,isMatch,isBonus){
+ const ball=document.createElement("div");
+ ball.className="ball";
+ if(isMatch)ball.classList.add("match");
+ else if(isBonus)ball.classList.add("bonus");
+ ball.textContent=number;
+ return ball;
+}
+function renderWinningInfo(elementId){
+ const area=$(elementId);
+ area.innerHTML="";
+ if(!winningData){
+  const p=document.createElement("p");p.className="result-note";
+  p.textContent="아직 당첨 번호가 발표되지 않았습니다.";
+  area.appendChild(p);return;
+ }
+ const title=document.createElement("p");title.className="small";title.textContent="당첨 번호";area.appendChild(title);
+ const row=document.createElement("div");row.className="ball-row";
+ winningData.numbers.forEach(n=>row.appendChild(makeBall(n,false,false)));
+ row.appendChild(makeBall(winningData.bonus,false,true));
+ area.appendChild(row);
+ const note=document.createElement("p");note.className="result-note";note.textContent="주황색은 보너스 번호입니다.";area.appendChild(note);
+}
+function makeRankSummary(tickets){
+ const summary={"1등":0,"2등":0,"3등":0,"4등":0,"5등":0,"낙첨":0};
+ if(!winningData)return null;
+ tickets.forEach(ticket=>{
+  const result=getRank(ticket.numbers);
+  if(result)summary[result.rank]++;
+ });
+ return summary;
+}
+function renderRankSummary(elementId,tickets){
+ const area=$(elementId);area.innerHTML="";
+ if(!winningData){
+  const p=document.createElement("p");p.className="result-note";p.textContent="당첨 번호 발표 후 등수가 표시됩니다.";area.appendChild(p);return;
+ }
+ const summary=makeRankSummary(tickets);
+ const line=document.createElement("div");line.className="stats-grid";
+ ["1등","2등","3등","4등","5등","낙첨"].forEach(rank=>{
+  const card=document.createElement("div");card.className="stat";
+  const label=document.createElement("span");label.textContent=rank;
+  const number=document.createElement("strong");number.textContent=summary[rank]+"개";
+  card.append(label,number);line.appendChild(card);
+ });
+ area.appendChild(line);
+}
+function renderTicketCards(containerId,tickets){
+ const result=$(containerId);result.innerHTML="";
+ if(tickets.length===0){
+  const p=document.createElement("p");p.className="status";p.textContent="아직 등록된 번호가 없습니다.";result.appendChild(p);return;
+ }
+ const count=document.createElement("p");count.className="status";count.textContent=`등록된 번호 ${tickets.length}세트`;result.appendChild(count);
+ tickets.forEach((ticket,index)=>{
+  const card=document.createElement("div");card.className="ticket-card";
+  const head=document.createElement("div");head.className="ticket-head";
+  const title=document.createElement("strong");title.textContent=(index+1)+"번 번호 세트";head.appendChild(title);
+  const rank=document.createElement("span");rank.className="rank";
+  const resultData=getRank(ticket.numbers);
+  if(resultData){rank.textContent=resultData.rank;rank.classList.add(resultData.rank==="낙첨"?"none":"win");}
+  else rank.textContent="추첨 전";
+  head.appendChild(rank);card.appendChild(head);
+  const row=document.createElement("div");row.className="ball-row";
+  ticket.numbers.forEach(n=>{
+   const num=Number(n);
+   const isMatch=!!winningData&&winningData.numbers.map(Number).includes(num);
+   const isBonus=!!winningData&&Number(winningData.bonus)===num;
+   row.appendChild(makeBall(num,isMatch,isBonus));
+  });
+  card.appendChild(row);
+  if(resultData){
+   const note=document.createElement("p");note.className="result-note";
+   note.textContent=`일치한 당첨 번호 ${resultData.matches}개${resultData.rank==="2등"?" · 보너스 번호 일치":""}`;
+   card.appendChild(note);
+  }
+  result.appendChild(card);
+ });
+}
+function renderStudentDetail(){
+ renderWinningInfo("winningInfo");
+ const tickets=getTickets();
+ renderRankSummary("detailSummary",tickets);
+ renderTicketCards("detailResult",tickets);
+}
+function renderTeacherDetail(){
+ renderWinningInfo("teacherWinningInfo");
+ const tickets=getTickets();
+ renderRankSummary("teacherDetailSummary",tickets);
+ renderTicketCards("teacherDetailResult",tickets);
+}
+
+// 관리자 인증 및 화면
+function showLogin(){navigate("loginPage");}
+async function login(){
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||!password){alert("이메일과 비밀번호를 입력하세요.");return;}
+ try{
+  const credential=await signInWithEmailAndPassword(auth,email,password);
+  if(credential.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   alert("관리자 권한이 없는 계정입니다.");
+   return;
+  }
+  navigate("adminPage",{reset:true});
+  startAdminWatch();
+  loadWinningInputs();
+  await computeGlobalStats();
+ }catch(error){
+  console.error(error);
+  alert("로그인 실패: 이메일과 비밀번호를 확인하세요.");
+ }
+}
+async function logout(){
+ stopWatchingTarget();
+ try{await signOut(auth);}catch(error){console.error(error);}
+ $("email").value="";$("password").value="";
+ navigate("homePage",{reset:true});
+}
+onAuthStateChanged(auth,user=>{
+ if(user&&user.uid!==ADMIN_UID){signOut(auth).catch(console.error);return;}
+ if(!user&&currentPage==="adminPage"){
+  stopWatchingTarget();
+  navigate("homePage",{reset:true});
+ }
+});
+function changeAdminTargetType(){
+ const type=$("adminTargetType").value;
+ $("adminStudentFields").classList.toggle("hidden",type!=="student");
+ $("adminTeacherFields").classList.toggle("hidden",type!=="teacher");
+ clearNumberInputs();
+ startAdminWatch();
+}
+function startAdminWatch(){
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
+ const type=$("adminTargetType").value;
+ if(type==="student"){
+  const grade=$("adminGrade").value;
+  const classNo=$("adminClass").value;
+  const slotNo=$("adminSlot").value;
+  if(!grade||!classNo||!slotNo)return;
+  watchTarget({type:"student",grade,classNo,slotNo},"admin");
+ }else{
+  const teacherId=$("adminTeacherSelect").value;
+  if(!teacherId){stopWatchingTarget();$("studentStatistics").textContent="선생님을 먼저 등록하고 선택하세요.";populateTicketOptions();return;}
+  watchTarget({type:"teacher",teacherId,teacherName:teacherNames[teacherId]||"선생님"},"admin");
+ }
+}
+function populateAdminTeacherSelect(){
+ const select=$("adminTeacherSelect");
+ const previous=select.value;
+ select.innerHTML="";
+ const list=Object.entries(teacherNames).filter(([,name])=>typeof name==="string"&&name.trim()).sort((a,b)=>a[1].localeCompare(b[1],"ko"));
+ if(list.length===0){const option=document.createElement("option");option.value="";option.textContent="등록된 선생님이 없습니다.";select.appendChild(option);}
+ else list.forEach(([id,name])=>{const option=document.createElement("option");option.value=id;option.textContent=name;select.appendChild(option);});
+ if(list.some(([id])=>id===previous))select.value=previous;
+ if(auth.currentUser&&$("adminTargetType").value==="teacher"&&list.length&&select.value!==previous)startAdminWatch();
+}
+function populateTicketOptions(){
+ if(!auth.currentUser||activeMode!=="admin")return;
+ const select=$("ticketSelect");
+ const previous=select.value;
+ const tickets=getTickets();
+ select.innerHTML="";
+ const newOption=document.createElement("option");newOption.value="new";newOption.textContent="＋ 새 번호 세트 등록";select.appendChild(newOption);
+ tickets.forEach((ticket,index)=>{
+  const option=document.createElement("option");option.value=ticket.id;option.textContent=(index+1)+"번 세트";select.appendChild(option);
+ });
+ const exists=[...select.options].some(option=>option.value===previous);
+ select.value=exists?previous:"new";
+ loadAdminEntry();
+}
+function loadAdminEntry(){
+ if(!auth.currentUser)return;
+ const id=$("ticketSelect").value;
+ const ticket=id==="new"?null:getTickets().find(item=>item.id===id);
+ document.querySelectorAll(".numInput").forEach((input,index)=>input.value=ticket?.numbers?.[index]??"");
+}
+function clearNumberInputs(){document.querySelectorAll(".numInput").forEach(input=>input.value="");}
+function updateStudentStatistics(){
+ const tickets=getTickets();
+ if(!activeTarget){$("studentStatistics").textContent="대상을 선택하세요.";return;}
+ const label=activeTarget.type==="teacher"
+  ?(teacherNames[activeTarget.teacherId]||activeTarget.teacherName||"선생님")
+  :`${activeTarget.grade}학년 ${activeTarget.classNo}반 ${activeTarget.slotNo}번`;
+ $("studentStatistics").textContent=`${label} : ${tickets.length}세트 등록됨`;
+}
+async function migrateLegacyIfNeeded(){
+ if(!activeTarget||activeTarget.type!=="student"||activeTarget.grade!=="1")return;
+ if(getTickets(newTargetData).length>0||getTickets(legacyTargetData).length===0)return;
+ const migrated={};
+ if(Array.isArray(legacyTargetData))migrated.legacy=legacyTargetData;
+ else Object.entries(legacyTargetData||{}).forEach(([id,numbers])=>{if(Array.isArray(numbers)&&numbers.length===6)migrated[id]=numbers;});
+ const newRef=ref(db,getStudentNewPath(activeTarget));
+ const oldRef=ref(db,getStudentLegacyPath(activeTarget));
+ await set(newRef,migrated);
+ await remove(oldRef);
+ newTargetData=migrated;legacyTargetData=null;studentData=migrated;usingLegacyData=false;
+}
 async function saveNumbers(){
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return}
- const inputs=[...document.querySelectorAll(".numInput")],nums=inputs.map(i=>Number(i.value));
- if(inputs.some(i=>!i.value.trim())||nums.some(n=>!Number.isInteger(n)||n<1||n>45)){alert("1~45 사이의 숫자 6개를 모두 입력하세요.");return}
- if(new Set(nums).size!==6){alert("중복된 숫자가 있습니다.");return}
- const path=getAdminPath();if(!path){alert("등록 대상을 선택하세요.");return}
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return;}
+ if(!activeTarget){alert("번호를 등록할 대상을 선택하세요.");return;}
+ const inputs=[...document.querySelectorAll(".numInput")];
+ const numbers=inputs.map(input=>Number(input.value));
+ if(inputs.some(input=>input.value.trim()==="")||numbers.some(number=>!Number.isInteger(number)||number<1||number>45)){
+  alert("1~45 사이의 숫자 6개를 모두 입력하세요.");return;
+ }
+ if(new Set(numbers).size!==6){alert("중복된 숫자가 있습니다.");return;}
+ const path=getTargetPath(activeTarget);
  let id=$("ticketSelect").value;
  try{
-  if(!getTickets(studentData).length&&Array.isArray(legacyData)){
-   await set(ref(db,path),{legacy:legacyData});
-   studentData={legacy:legacyData};
-   if(id==="legacy")id="legacy";
+  await migrateLegacyIfNeeded();
+  const baseRef=ref(db,path);
+  if(id==="new"){
+   const newRef=push(baseRef);
+   await set(newRef,numbers);
+   alert("새 번호 세트가 추가되었습니다.");
+  }else{
+   await set(ref(db,`${path}/${id}`),numbers);
+   alert("번호가 수정되었습니다.");
   }
-  if(id==="new"){await set(push(ref(db,path)),nums);alert("새 번호 세트가 추가되었습니다.")}
-  else{await set(ref(db,path+"/"+id),nums);alert("번호가 수정되었습니다.")}
-  document.querySelectorAll(".numInput").forEach(i=>i.value="");$("ticketSelect").value="new";populateTicketOptions()
- }catch(e){alert("저장 실패: "+e.message)}
+  clearNumberInputs();
+  $("ticketSelect").value="new";
+  await computeGlobalStats();
+ }catch(error){console.error(error);alert("저장 실패: "+error.message);}
 }
-async function deleteNumbers(){if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return}const path=getAdminPath(),id=$("ticketSelect").value;if(!path||id==="new"){alert("삭제할 번호 세트를 먼저 선택하세요.");return}if(!confirm("선택한 번호 세트를 삭제할까요?"))return;try{await remove(ref(db,path+"/"+id));if(adminTarget.type==="student"&&adminTarget.grade==="1"&&id==="legacy"){await remove(ref(db,`participants/${adminTarget.classNo}/${adminTarget.slotNo}`))}alert("삭제되었습니다.")}catch(e){alert("삭제 실패: "+e.message)}}
-function loadWinningInputs(){const inputs=[...document.querySelectorAll(".winningInput")];inputs.forEach((i,n)=>i.value=winningData?.numbers?.[n]??"");$("bonusInput").value=winningData?.bonus??"";$("winningStatus").textContent=winningData?"당첨 번호가 등록되어 있습니다.":"아직 당첨 번호가 입력되지 않았습니다."}
-async function saveWinningNumbers(){if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return}const inputs=[...document.querySelectorAll(".winningInput")],nums=inputs.map(i=>Number(i.value)),bonus=Number($("bonusInput").value);if(inputs.some(i=>!i.value.trim())||nums.some(n=>!Number.isInteger(n)||n<1||n>45)){alert("당첨 번호 6개를 모두 입력하세요.");return}if(new Set(nums).size!==6){alert("당첨 번호에 중복된 숫자가 있습니다.");return}if(!Number.isInteger(bonus)||bonus<1||bonus>45||nums.includes(bonus)){alert("보너스 번호는 1~45 사이이며 당첨 번호와 달라야 합니다.");return}if(!confirm("당첨 번호를 저장하고 결과를 발표할까요?"))return;try{await set(ref(db,"draw"),{numbers:nums,bonus,updatedAt:Date.now()});winningData={numbers:nums,bonus};$("winningStatus").textContent="당첨 번호가 등록되어 있습니다.";alert("당첨 번호가 저장되었습니다.");await refreshGlobalStatistics()}catch(e){alert("저장 실패: "+e.message)}}
-async function deleteWinningNumbers(){if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;if(!confirm("당첨 번호를 삭제할까요?"))return;try{await remove(ref(db,"draw"));winningData=null;$("globalStatsNote").textContent="당첨 번호가 삭제되어 통계를 계산할 수 없습니다.";$("globalStatistics").querySelectorAll("strong").forEach(x=>x.textContent="-");alert("당첨 번호가 삭제되었습니다.")}catch(e){alert("삭제 실패: "+e.message)}}
-function addTicketsToCounts(data,counts){getTickets(data).forEach(t=>{const r=getRank(t.numbers);if(r)counts[r.rank]++})}
-async function refreshGlobalStatistics(){
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return}
- if(!winningData){$("globalStatsNote").textContent="먼저 당첨 번호를 입력하세요.";return}
- $("globalStatsNote").textContent="전체 번호 데이터를 불러와 계산하고 있습니다.";
+async function deleteNumbers(){
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return;}
+ if(!activeTarget){alert("삭제할 대상을 선택하세요.");return;}
+ const id=$("ticketSelect").value;
+ if(id==="new"){alert("삭제할 번호 세트를 먼저 선택하세요.");return;}
+ const label=activeTarget.type==="teacher"?(teacherNames[activeTarget.teacherId]||"선생님"):`${activeTarget.grade}학년 ${activeTarget.classNo}반 ${activeTarget.slotNo}번`;
+ if(!confirm(`${label}의 선택한 번호 세트를 삭제할까요?`))return;
  try{
-  const [studentsSnap,teachersSnap,legacySnap]=await Promise.all([get(ref(db,"entries/students")),get(ref(db,"entries/teachers")),get(ref(db,"participants"))]);
-  const counts={"1등":0,"2등":0,"3등":0,"4등":0,"5등":0,"낙첨":0};
-  const students=studentsSnap.val()||{},teachers=teachersSnap.val()||{},legacy=legacySnap.val()||{};
-  const seenLegacy=new Set();
-  Object.entries(students).forEach(([g,classes])=>Object.entries(classes||{}).forEach(([c,slots])=>Object.entries(slots||{}).forEach(([s,data])=>{addTicketsToCounts(data,counts);if(String(g)==="1")seenLegacy.add(`${c}/${s}`)})));
-  Object.values(teachers).forEach(data=>addTicketsToCounts(data,counts));
-  Object.entries(legacy).forEach(([c,slots])=>Object.entries(slots||{}).forEach(([s,data])=>{if(!seenLegacy.has(`${c}/${s}`))addTicketsToCounts(data,counts)}));
-  const area=$("globalStatistics");area.innerHTML="";Object.entries(counts).forEach(([name,count])=>{const item=document.createElement("div");item.className="summary-item";item.textContent=name;const strong=document.createElement("strong");strong.textContent=count+"개";item.appendChild(strong);area.appendChild(item)});
-  const total=Object.values(counts).reduce((a,b)=>a+b,0);$("globalStatsNote").textContent=`총 ${total}개 번호 세트 기준 · 계산 시각 ${new Date().toLocaleString("ko-KR")}`;
- }catch(e){$("globalStatsNote").textContent="통계 계산 실패: "+e.message}
+  await migrateLegacyIfNeeded();
+  await remove(ref(db,`${getTargetPath(activeTarget)}/${id}`));
+  clearNumberInputs();
+  await computeGlobalStats();
+  alert("삭제되었습니다.");
+ }catch(error){console.error(error);alert("삭제 실패: "+error.message);}
 }
-window.goHome=goHome;window.goClasses=goClasses;window.showLogin=showLogin;window.login=login;window.logout=logout;window.openTeacherLookup=openTeacherLookup;window.renderTeacherSearch=renderTeacherSearch;window.saveNumbers=saveNumbers;window.deleteNumbers=deleteNumbers;window.saveWinningNumbers=saveWinningNumbers;window.deleteWinningNumbers=deleteWinningNumbers;window.refreshGlobalStatistics=refreshGlobalStatistics;window.addTeacher=addTeacher;
+
+// 선생님 이름 추가·수정·삭제
+function renderTeacherManageList(){
+ const area=$("teacherManageList");
+ if(!area)return;
+ area.innerHTML="";
+ const list=Object.entries(teacherNames).filter(([,name])=>typeof name==="string"&&name.trim()).sort((a,b)=>a[1].localeCompare(b[1],"ko"));
+ if(list.length===0){const p=document.createElement("p");p.className="small";p.textContent="등록된 선생님이 없습니다.";area.appendChild(p);return;}
+ list.forEach(([id,name])=>{
+  const item=document.createElement("div");item.className="teacher-item";
+  const label=document.createElement("span");label.className="teacher-name";label.textContent=name;item.appendChild(label);
+  const edit=document.createElement("button");edit.className="edit-teacher";edit.textContent="수정";edit.onclick=()=>beginTeacherEdit(id,name);item.appendChild(edit);
+  const del=document.createElement("button");del.className="delete-teacher";del.textContent="삭제";del.onclick=()=>deleteTeacher(id,name);item.appendChild(del);
+  area.appendChild(item);
+ });
+}
+async function saveTeacherName(){
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return;}
+ const name=$("teacherNameInput").value.trim();
+ if(!name){alert("선생님 이름을 입력하세요.");return;}
+ const duplicate=Object.entries(teacherNames).some(([id,existing])=>id!==editingTeacherId&&String(existing).trim().toLowerCase()===name.toLowerCase());
+ if(duplicate){alert("같은 이름의 선생님이 이미 등록되어 있습니다.");return;}
+ try{
+  if(editingTeacherId){
+   await set(ref(db,`teacherNames/${editingTeacherId}`),name);
+   alert("선생님 이름이 수정되었습니다.");
+  }else{
+   const newRef=push(ref(db,"teacherNames"));
+   await set(newRef,name);
+   alert("선생님이 추가되었습니다.");
+  }
+  cancelTeacherEdit();
+ }catch(error){console.error(error);alert("선생님 이름 저장 실패: "+error.message);}
+}
+function beginTeacherEdit(id,name){
+ editingTeacherId=id;
+ $("teacherNameInput").value=name;
+ $("saveTeacherNameButton").textContent="이름 수정 완료";
+ $("cancelTeacherEditButton").classList.remove("hidden");
+ $("teacherNameInput").focus();
+}
+function cancelTeacherEdit(){
+ editingTeacherId=null;
+ $("teacherNameInput").value="";
+ $("saveTeacherNameButton").textContent="선생님 이름 추가";
+ $("cancelTeacherEditButton").classList.add("hidden");
+}
+async function deleteTeacher(id,name){
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return;}
+ if(!confirm(`${name} 선생님을 삭제할까요?\n해당 선생님에게 등록된 번호 세트도 함께 삭제됩니다.`))return;
+ try{
+  await remove(ref(db,`teacherNames/${id}`));
+  await remove(ref(db,`entries/teachers/${id}`));
+  if(editingTeacherId===id)cancelTeacherEdit();
+  if(activeTarget?.type==="teacher"&&activeTarget.teacherId===id){stopWatchingTarget();$("studentStatistics").textContent="선생님이 삭제되었습니다. 다른 대상을 선택하세요.";}
+  await computeGlobalStats();
+  alert("선생님과 해당 번호 세트가 삭제되었습니다.");
+ }catch(error){console.error(error);alert("삭제 실패: "+error.message);}
+}
+// 당첨 번호
+function startWinningNumbersListener(){
+ onValue(ref(db,"draw"),snapshot=>{
+  winningData=snapshot.val()||null;
+  if(currentPage==="detailPage"&&activeMode==="student")renderStudentDetail();
+  if(currentPage==="teacherDetailPage"&&activeMode==="teacher")renderTeacherDetail();
+  if(auth.currentUser&&currentPage==="adminPage")loadWinningInputs();
+  if(auth.currentUser&&currentPage==="adminPage"&&winningData)computeGlobalStats();
+ },error=>console.error("당첨 번호 읽기 오류:",error));
+}
+function loadWinningInputs(){
+ const inputs=[...document.querySelectorAll(".winningInput")];
+ inputs.forEach((input,index)=>input.value=winningData?.numbers?.[index]??"");
+ $("bonusInput").value=winningData?.bonus??"";
+ $("winningStatus").textContent=winningData?"당첨 번호가 등록되어 있습니다.":"아직 당첨 번호가 입력되지 않았습니다.";
+}
+async function saveWinningNumbers(){
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("관리자 로그인이 필요합니다.");return;}
+ const inputs=[...document.querySelectorAll(".winningInput")];
+ const numbers=inputs.map(input=>Number(input.value));
+ const bonus=Number($("bonusInput").value);
+ if(inputs.some(input=>input.value.trim()==="")||numbers.some(number=>!Number.isInteger(number)||number<1||number>45)){
+  alert("당첨 번호 6개를 1~45 사이에서 모두 입력하세요.");return;
+ }
+ if(new Set(numbers).size!==6){alert("당첨 번호에 중복된 숫자가 있습니다.");return;}
+ if(!Number.isInteger(bonus)||bonus<1||bonus>45){alert("보너스 번호를 1~45 사이에서 입력하세요.");return;}
+ if(numbers.includes(bonus)){alert("보너스 번호는 당첨 번호 6개와 달라야 합니다.");return;}
+ if(!confirm("당첨 번호를 저장하고 결과를 발표할까요?"))return;
+ try{
+  await set(ref(db,"draw"),{numbers,bonus,updatedAt:Date.now()});
+  alert("당첨 번호가 저장되었습니다.");
+  await computeGlobalStats();
+ }catch(error){console.error(error);alert("저장 실패: "+error.message);}
+}
+async function deleteWinningNumbers(){
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
+ if(!confirm("당첨 번호를 삭제할까요? 개인 및 전체 등수 표시가 추첨 전 상태로 바뀝니다."))return;
+ try{
+  await remove(ref(db,"draw"));
+  $("globalStatistics").innerHTML='<p class="small">당첨 번호를 입력하면 통계가 표시됩니다.</p>';
+  alert("당첨 번호가 삭제되었습니다.");
+ }catch(error){console.error(error);alert("삭제 실패: "+error.message);}
+}
+
+// 관리자만 전체 데이터 한 번 읽어서 등수 통계를 계산한다. 학생 화면은 선택한 본인 데이터만 읽는다.
+function collectValidTicketArrays(data){return getTickets(data).map(ticket=>ticket.numbers);}
+function collectAllTickets(entriesData,legacyData){
+ const all=[];
+ const newStudentKeys=new Set();
+ const students=entriesData?.students||{};
+ Object.entries(students).forEach(([grade,classes])=>{
+  Object.entries(classes||{}).forEach(([classNo,slots])=>{
+   Object.entries(slots||{}).forEach(([slotNo,data])=>{
+    const tickets=collectValidTicketArrays(data);
+    if(tickets.length){newStudentKeys.add(`${grade}/${classNo}/${slotNo}`);all.push(...tickets);}
+   });
+  });
+ });
+ const teachers=entriesData?.teachers||{};
+ Object.values(teachers).forEach(data=>all.push(...collectValidTicketArrays(data)));
+ // 이전 구조 participants/반/번호는 새 entries 구조에 같은 학생 데이터가 없을 때만 포함한다.
+ Object.entries(legacyData||{}).forEach(([classNo,slots])=>{
+  Object.entries(slots||{}).forEach(([slotNo,data])=>{
+   if(newStudentKeys.has(`1/${classNo}/${slotNo}`))return;
+   all.push(...collectValidTicketArrays(data));
+  });
+ });
+ return all;
+}
+function makeStatsHtml(stats,total){
+ const wrapper=document.createElement("div");
+ const summary=document.createElement("p");summary.className="small";summary.textContent=`전체 ${total}세트 기준`;wrapper.appendChild(summary);
+ const grid=document.createElement("div");grid.className="stats-grid";
+ ["1등","2등","3등","4등","5등","낙첨"].forEach(rank=>{
+  const card=document.createElement("div");card.className="stat";
+  const label=document.createElement("span");label.textContent=rank;
+  const value=document.createElement("strong");value.textContent=(stats[rank]||0)+"개";
+  card.append(label,value);grid.appendChild(card);
+ });
+ wrapper.appendChild(grid);return wrapper;
+}
+let statsRequestRunning=false;
+async function computeGlobalStats(){
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
+ if(statsRequestRunning)return;
+ if(!winningData){$("globalStatistics").innerHTML='<p class="small">당첨 번호를 입력하면 통계가 표시됩니다.</p>';return;}
+ statsRequestRunning=true;
+ $("globalStatistics").textContent="전체 번호 세트를 확인하고 있습니다.";
+ try{
+  const [entriesSnapshot,legacySnapshot]=await Promise.all([
+   get(ref(db,"entries")),
+   get(ref(db,"participants"))
+  ]);
+  const tickets=collectAllTickets(entriesSnapshot.val()||{},legacySnapshot.val()||{});
+  const stats={"1등":0,"2등":0,"3등":0,"4등":0,"5등":0,"낙첨":0};
+  tickets.forEach(numbers=>{const result=getRank(numbers);if(result)stats[result.rank]++;});
+  const area=$("globalStatistics");area.innerHTML="";area.appendChild(makeStatsHtml(stats,tickets.length));
+ }catch(error){
+  console.error("전체 통계 계산 실패:",error);
+  $("globalStatistics").textContent="통계를 불러오지 못했습니다. Firebase 데이터베이스 규칙을 확인하세요.";
+ }finally{statsRequestRunning=false;}
+}
+
+// 전역 버튼 이벤트에서 사용할 함수
+window.goBack=goBack;
+window.showLogin=showLogin;
+window.openTeacherList=openTeacherList;
+window.saveNumbers=saveNumbers;
+window.deleteNumbers=deleteNumbers;
+window.login=login;
+window.logout=logout;
+window.saveTeacherName=saveTeacherName;
+window.cancelTeacherEdit=cancelTeacherEdit;
+window.saveWinningNumbers=saveWinningNumbers;
+window.deleteWinningNumbers=deleteWinningNumbers;
+window.computeGlobalStats=computeGlobalStats;
+window.renderTeacherDirectory=renderTeacherDirectory;
+
 initialize();
 </script>
 </body>
