@@ -9,99 +9,75 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#101522;
- color:white;
+ margin:0;background:#101522;color:white;
  font-family:Arial,sans-serif;
 }
-header{
- text-align:center;
- padding:28px 10px 18px;
-}
+header{text-align:center;padding:28px 10px 18px}
 header h1{margin:0;font-size:27px}
 header p{color:#9ca8c0;font-size:14px}
 .container{max-width:600px;margin:auto;padding:15px}
 .panel{
- background:#1c2638;
- border:1px solid #303c52;
- border-radius:17px;
- padding:20px;
- margin-bottom:16px;
+ background:#1c2638;border:1px solid #303c52;
+ border-radius:17px;padding:20px;margin-bottom:16px;
 }
 h2{font-size:21px;margin:5px 0 15px}
-.grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:11px;
-}
-.numbers{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
-}
+h3{font-size:18px;margin:5px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 button{
- border:0;
- border-radius:12px;
- padding:15px 8px;
- font-size:16px;
- font-weight:bold;
- color:white;
- background:#34445f;
- cursor:pointer;
+ border:0;border-radius:12px;padding:14px 8px;
+ font-size:15px;font-weight:bold;color:white;
+ background:#34445f;cursor:pointer;
 }
 button:active{transform:scale(.97)}
 .class-btn{background:#405d9c}
 .number-btn{background:#303e57}
-.number-btn.registered{background:#287d65}
 .primary{background:#5278df;width:100%;margin-top:12px}
 .secondary{background:#46536b;width:100%;margin-top:10px}
 .danger{background:#a33d50;width:100%;margin-top:10px}
 .admin-btn{background:#674a94;width:100%;margin-top:25px}
 .hidden{display:none!important}
 input,select{
- width:100%;
- padding:14px;
- margin:6px 0;
- border-radius:10px;
- border:1px solid #45536a;
- background:#101a2a;
- color:white;
- font-size:16px;
+ width:100%;padding:13px;margin:6px 0;
+ border-radius:10px;border:1px solid #45536a;
+ background:#101a2a;color:white;font-size:16px;
 }
 .ball-row{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:9px;
- margin:20px 0;
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:8px;margin:15px 0;
 }
 .ball{
- width:43px;height:43px;
- display:flex;
- justify-content:center;
- align-items:center;
- border-radius:50%;
- background:#405f9e;
- font-size:17px;
- font-weight:bold;
+ width:42px;height:42px;display:flex;
+ justify-content:center;align-items:center;
+ border-radius:50%;background:#405f9e;
+ font-size:16px;font-weight:bold;
 }
-.ball-input{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:8px;
+.ball.match{background:#23966e}
+.ball.bonus{background:#bd8733}
+.ball-input{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.status{color:#aab6cb;text-align:center;margin:15px 0}
+.small{font-size:13px;color:#aab6cb;line-height:1.6}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topbar h2{margin:5px 0}
+.topbar button{padding:10px 14px}
+.ticket-card{
+ background:#26354b;border:1px solid #3a4c66;
+ border-radius:13px;padding:13px;margin:12px 0;
 }
-.status{
- color:#aab6cb;
- text-align:center;
- margin:15px 0;
+.ticket-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;flex-wrap:wrap;
 }
-.small{font-size:13px;color:#aab6cb}
-.topbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:15px;
+.rank{
+ font-weight:bold;padding:6px 11px;
+ border-radius:20px;background:#34445f;font-size:13px;
 }
+.rank.win{background:#176c50}
+.rank.none{background:#5a4650}
+.result-note{text-align:center;color:#b8c5d9;font-size:13px}
+.admin-info{background:#26354b;padding:12px;border-radius:10px;margin-top:12px}
+hr{border:0;border-top:1px solid #39475c;margin:20px 0}
+button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 </head>
 
@@ -139,7 +115,10 @@ input,select{
 <section id="detailPage" class="hidden">
  <div class="panel">
   <h2 id="detailTitle">1반 1번</h2>
-  <div id="detailResult"></div>
+  <div id="winningInfo"></div>
+  <div id="detailResult">
+   <p class="status">번호를 불러오는 중입니다.</p>
+  </div>
   <button class="secondary" onclick="goNumbers()">뒤로</button>
  </div>
 </section>
@@ -164,15 +143,21 @@ input,select{
    <button onclick="logout()">로그아웃</button>
   </div>
 
-  <h3>번호 등록 및 수정</h3>
+  <h3>학생 번호 등록 및 수정</h3>
 
   <label>반 선택</label>
   <select id="adminClass"></select>
 
-  <label>번호 선택</label>
+  <label>학생 번호 선택</label>
   <select id="adminSlot"></select>
 
-  <p class="small">1~45 사이의 숫자 6개를 입력하세요.</p>
+  <label>등록된 번호 세트 선택</label>
+  <select id="ticketSelect"></select>
+
+  <p class="small">
+   새 번호 세트를 선택하면 추가 등록됩니다.<br>
+   기존 번호 세트를 선택하면 수정하거나 삭제할 수 있습니다.
+  </p>
 
   <div class="ball-input">
    <input class="numInput" type="number" min="1" max="45" placeholder="숫자 1">
@@ -183,17 +168,42 @@ input,select{
    <input class="numInput" type="number" min="1" max="45" placeholder="숫자 6">
   </div>
 
-  <button class="primary" onclick="saveNumbers()">저장하기</button>
-  <button class="danger" onclick="deleteNumbers()">삭제하기</button>
+  <button class="primary" onclick="saveNumbers()">번호 저장하기</button>
+  <button class="danger" onclick="deleteNumbers()">선택한 번호 삭제하기</button>
+
+  <div id="studentStatistics" class="admin-info small">
+   학생 번호 데이터를 불러오는 중입니다.
+  </div>
  </div>
 
  <div class="panel">
-  <h3>반별 등록 현황</h3>
-  <div id="statistics"></div>
+  <h3>당첨 번호 입력</h3>
+  <p class="small">
+   당첨 번호 6개와 보너스 번호를 입력하세요.
+   저장하면 전체 번호 세트의 등수가 자동으로 계산됩니다.
+  </p>
+
+  <div class="ball-input">
+   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 1">
+   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 2">
+   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 3">
+   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 4">
+   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 5">
+   <input class="winningInput" type="number" min="1" max="45" placeholder="당첨 6">
+  </div>
+
+  <label>보너스 번호</label>
+  <input id="bonusInput" type="number" min="1" max="45" placeholder="보너스 번호">
+
+  <button class="primary" onclick="saveWinningNumbers()">당첨 번호 저장 및 결과 발표</button>
+  <button class="danger" onclick="deleteWinningNumbers()">당첨 번호 삭제</button>
+
+  <div id="winningStatus" class="admin-info small">
+   아직 당첨 번호가 입력되지 않았습니다.
+  </div>
  </div>
 
 </section>
-
 </div>
 
 <script type="module">
@@ -202,7 +212,7 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
- getDatabase,ref,set,remove,onValue,get
+ getDatabase,ref,set,remove,onValue,push
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
 import {
@@ -226,27 +236,74 @@ const auth=getAuth(app);
 
 let currentClass=1;
 let currentSlot=1;
-let allData={};
+
+let studentData={};
+let winningData=null;
+
+let stopStudentListener=null;
+let activeMode="";
 
 const $=id=>document.getElementById(id);
 
+// 화면 전환
 function show(id){
  ["home","numberPage","detailPage","loginPage","adminPage"]
  .forEach(x=>$(x).classList.add("hidden"));
+
  $(id).classList.remove("hidden");
 }
 
-function makeOptions(element,start,end){
+// 기존 학생 데이터 연결 해제
+function stopWatchingStudent(){
+ if(stopStudentListener){
+  stopStudentListener();
+  stopStudentListener=null;
+ }
+ activeMode="";
+}
+
+// 특정 학생 데이터만 실시간 감시
+function watchStudent(classNo,slotNo,mode){
+ stopWatchingStudent();
+
+ activeMode=mode;
+ studentData={};
+
+ const path=`participants/${classNo}/${slotNo}`;
+
+ stopStudentListener=onValue(
+  ref(db,path),
+  snapshot=>{
+   studentData=snapshot.val()||{};
+
+   if(activeMode==="student"){
+    renderStudentDetail();
+   }
+
+   if(activeMode==="admin"){
+    populateTicketOptions();
+    updateStudentStatistics();
+   }
+  },
+  error=>{
+   alert("번호 데이터를 불러오지 못했습니다: "+error.message);
+  }
+ );
+}
+
+// 옵션 만들기
+function makeOptions(element,start,end,suffix){
  element.innerHTML="";
+
  for(let i=start;i<=end;i++){
   const option=document.createElement("option");
-  option.value=i;
-  option.textContent=i+"번";
+  option.value=String(i);
+  option.textContent=i+suffix;
   element.appendChild(option);
  }
 }
 
-// 첫 화면
+// 초기 화면
 function initialize(){
 
  for(let i=1;i<=7;i++){
@@ -257,17 +314,57 @@ function initialize(){
   $("classGrid").appendChild(button);
  }
 
- makeOptions($("adminClass"),1,7);
- makeOptions($("adminSlot"),1,28);
+ makeOptions($("adminClass"),1,7,"반");
+ makeOptions($("adminSlot"),1,28,"번");
 
- $("adminClass").onchange=loadAdminEntry;
- $("adminSlot").onchange=loadAdminEntry;
+ $("adminClass").onchange=()=>{
+  startAdminWatch();
+ };
+
+ $("adminSlot").onchange=()=>{
+  startAdminWatch();
+ };
+
+ $("ticketSelect").onchange=loadAdminEntry;
+
+ populateTicketOptions();
 }
 
-function goHome(){show("home")}
-function goNumbers(){openClass(currentClass)}
+// 번호 세트 정리
+function getTickets(data=studentData){
 
+ if(!data)return [];
+
+ // 기존 버전에서 저장한 숫자 배열 호환
+ if(Array.isArray(data)){
+  return [{id:"legacy",numbers:data}];
+ }
+
+ if(typeof data!=="object")return [];
+
+ return Object.entries(data)
+  .map(([id,numbers])=>({
+   id,
+   numbers:Array.isArray(numbers)?numbers:[]
+  }))
+  .filter(ticket=>ticket.numbers.length===6);
+}
+
+// 홈으로
+function goHome(){
+ stopWatchingStudent();
+ show("home");
+}
+
+// 반 선택으로
+function goNumbers(){
+ openClass(currentClass);
+}
+
+// 반 선택
 function openClass(classNo){
+ stopWatchingStudent();
+
  currentClass=classNo;
  $("classTitle").textContent=classNo+"반";
 
@@ -278,11 +375,6 @@ function openClass(classNo){
   const button=document.createElement("button");
   button.className="number-btn";
   button.textContent=i+"번";
-
-  if(allData[classNo]?.[i]){
-   button.classList.add("registered");
-  }
-
   button.onclick=()=>openDetail(i);
   grid.appendChild(button);
  }
@@ -290,45 +382,184 @@ function openClass(classNo){
  show("numberPage");
 }
 
-async function openDetail(slotNo){
+// 학생 번호 선택
+function openDetail(slotNo){
  currentSlot=slotNo;
 
  $("detailTitle").textContent=
  currentClass+"반 "+slotNo+"번";
 
+ $("detailResult").innerHTML=
+ '<p class="status">번호를 불러오는 중입니다.</p>';
+
+ show("detailPage");
+
+ watchStudent(currentClass,currentSlot,"student");
+}
+
+// 당첨 등수 계산
+function getRank(numbers){
+
+ if(!winningData||!Array.isArray(numbers))return null;
+
+ const winning=winningData.numbers;
+ const bonus=Number(winningData.bonus);
+
+ const matches=numbers
+  .map(Number)
+  .filter(n=>winning.includes(n)).length;
+
+ const bonusMatch=numbers.map(Number).includes(bonus);
+
+ let rank="낙첨";
+
+ if(matches===6)rank="1등";
+ else if(matches===5&&bonusMatch)rank="2등";
+ else if(matches===5)rank="3등";
+ else if(matches===4)rank="4등";
+ else if(matches===3)rank="5등";
+
+ return {rank,matches,bonusMatch};
+}
+
+// 번호 공 만들기
+function makeBall(number,isMatch,isBonus){
+ const ball=document.createElement("div");
+ ball.className="ball";
+
+ if(isMatch)ball.classList.add("match");
+ else if(isBonus)ball.classList.add("bonus");
+
+ ball.textContent=number;
+ return ball;
+}
+
+// 당첨 번호 화면
+function renderWinningInfo(){
+
+ const area=$("winningInfo");
+ area.innerHTML="";
+
+ if(!winningData){
+  const p=document.createElement("p");
+  p.className="result-note";
+  p.textContent="아직 당첨 번호가 발표되지 않았습니다.";
+  area.appendChild(p);
+  return;
+ }
+
+ const title=document.createElement("p");
+ title.className="small";
+ title.textContent="당첨 번호";
+ area.appendChild(title);
+
+ const row=document.createElement("div");
+ row.className="ball-row";
+
+ winningData.numbers.forEach(n=>{
+  row.appendChild(makeBall(n,false,false));
+ });
+
+ row.appendChild(makeBall(winningData.bonus,false,true));
+ area.appendChild(row);
+
+ const note=document.createElement("p");
+ note.className="result-note";
+ note.textContent="주황색은 보너스 번호입니다.";
+ area.appendChild(note);
+}
+
+// 학생 결과 화면
+function renderStudentDetail(){
+
+ renderWinningInfo();
+
  const result=$("detailResult");
  result.innerHTML="";
 
- const numbers=allData[currentClass]?.[slotNo];
+ const tickets=getTickets();
 
- if(!numbers){
-  result.textContent="아직 등록된 번호가 없습니다.";
- }else{
-  const title=document.createElement("p");
-  title.className="status";
-  title.textContent="등록된 번호 6개";
-  result.appendChild(title);
+ if(tickets.length===0){
+  const p=document.createElement("p");
+  p.className="status";
+  p.textContent="아직 등록된 번호가 없습니다.";
+  result.appendChild(p);
+  return;
+ }
+
+ const count=document.createElement("p");
+ count.className="status";
+ count.textContent="등록된 번호 "+tickets.length+"세트";
+ result.appendChild(count);
+
+ tickets.forEach((ticket,index)=>{
+
+  const card=document.createElement("div");
+  card.className="ticket-card";
+
+  const head=document.createElement("div");
+  head.className="ticket-head";
+
+  const title=document.createElement("strong");
+  title.textContent=(index+1)+"번 번호 세트";
+  head.appendChild(title);
+
+  const rank=document.createElement("span");
+  rank.className="rank";
+
+  const resultData=getRank(ticket.numbers);
+
+  if(resultData){
+   rank.textContent=resultData.rank;
+   rank.classList.add(
+    resultData.rank==="낙첨"?"none":"win"
+   );
+  }else{
+   rank.textContent="추첨 전";
+  }
+
+  head.appendChild(rank);
+  card.appendChild(head);
 
   const row=document.createElement("div");
   row.className="ball-row";
 
-  numbers.forEach(n=>{
-   const ball=document.createElement("div");
-   ball.className="ball";
-   ball.textContent=n;
-   row.appendChild(ball);
+  ticket.numbers.forEach(n=>{
+   const num=Number(n);
+   const isMatch=winningData&&winningData.numbers.includes(num);
+   const isBonus=winningData&&winningData.bonus===num;
+
+   row.appendChild(makeBall(num,isMatch,isBonus));
   });
 
-  result.appendChild(row);
- }
+  card.appendChild(row);
 
- show("detailPage");
+  if(resultData){
+   const note=document.createElement("p");
+   note.className="result-note";
+
+   let message="일치한 당첨 번호 "+resultData.matches+"개";
+
+   if(resultData.rank==="2등"){
+    message+=" · 보너스 번호 일치";
+   }
+
+   note.textContent=message;
+   card.appendChild(note);
+  }
+
+  result.appendChild(card);
+ });
 }
 
 // 관리자 로그인
-function showLogin(){show("loginPage")}
+function showLogin(){
+ stopWatchingStudent();
+ show("loginPage");
+}
 
 async function login(){
+
  const email=$("email").value.trim();
  const password=$("password").value;
 
@@ -339,40 +570,96 @@ async function login(){
 
  try{
   await signInWithEmailAndPassword(auth,email,password);
+
   show("adminPage");
-  updateStatistics();
-  loadAdminEntry();
+  startAdminWatch();
+  loadWinningInputs();
+
  }catch(error){
   alert("로그인 실패: 이메일과 비밀번호를 확인하세요.");
  }
 }
 
+// 로그아웃
 async function logout(){
+ stopWatchingStudent();
  await signOut(auth);
  show("home");
 }
 
 // 로그인 상태 확인
 onAuthStateChanged(auth,user=>{
- if(user && !$("adminPage").classList.contains("hidden")){
-  updateStatistics();
+ if(!user){
+  if(!$("adminPage").classList.contains("hidden")){
+   stopWatchingStudent();
+   show("home");
+  }
  }
 });
 
-// 관리자 입력값 불러오기
-function loadAdminEntry(){
+// 관리자 선택 학생 감시 시작
+function startAdminWatch(){
+
  if(!auth.currentUser)return;
 
  const c=$("adminClass").value;
  const s=$("adminSlot").value;
- const numbers=allData[c]?.[s]||[];
+
+ if(!c||!s)return;
+
+ watchStudent(c,s,"admin");
+}
+
+// 관리자 번호 세트 목록
+function populateTicketOptions(){
+
+ if(!auth.currentUser)return;
+
+ const select=$("ticketSelect");
+ const previous=select.value;
+
+ const tickets=getTickets();
+
+ select.innerHTML="";
+
+ const newOption=document.createElement("option");
+ newOption.value="new";
+ newOption.textContent="＋ 새 번호 세트 등록";
+ select.appendChild(newOption);
+
+ tickets.forEach((ticket,index)=>{
+  const option=document.createElement("option");
+  option.value=ticket.id;
+  option.textContent=(index+1)+"번 세트";
+  select.appendChild(option);
+ });
+
+ const exists=[...select.options].some(o=>o.value===previous);
+
+ select.value=exists?previous:"new";
+
+ loadAdminEntry();
+}
+
+// 관리자 입력값 불러오기
+function loadAdminEntry(){
+
+ if(!auth.currentUser)return;
+
+ const id=$("ticketSelect").value;
+ let numbers=[];
+
+ if(id!=="new"){
+  const ticket=getTickets().find(t=>t.id===id);
+  numbers=ticket?.numbers||[];
+ }
 
  document.querySelectorAll(".numInput").forEach((input,i)=>{
   input.value=numbers[i]??"";
  });
 }
 
-// 숫자 저장
+// 번호 저장
 async function saveNumbers(){
 
  if(!auth.currentUser){
@@ -383,7 +670,8 @@ async function saveNumbers(){
  const inputs=[...document.querySelectorAll(".numInput")];
  const numbers=inputs.map(input=>Number(input.value));
 
- if(numbers.some(n=>!Number.isInteger(n)||n<1||n>45)){
+ if(inputs.some(input=>input.value.trim()==="")||
+    numbers.some(n=>!Number.isInteger(n)||n<1||n>45)){
   alert("1~45 사이의 숫자 6개를 모두 입력하세요.");
   return;
  }
@@ -395,16 +683,45 @@ async function saveNumbers(){
 
  const c=$("adminClass").value;
  const s=$("adminSlot").value;
+ let id=$("ticketSelect").value;
+
+ const studentRef=ref(db,`participants/${c}/${s}`);
 
  try{
-  await set(ref(db,`participants/${c}/${s}`),numbers);
-  alert("번호가 저장되었습니다.");
+
+  // 기존 데이터가 배열이면 기존 번호를 보존하며 변환
+  if(Array.isArray(studentData)){
+   const oldNumbers=studentData;
+   await set(studentRef,{legacy:oldNumbers});
+   studentData={legacy:oldNumbers};
+
+   if(id==="legacy"){
+    id="legacy";
+   }
+  }
+
+  if(id==="new"){
+   const newRef=push(studentRef);
+   await set(newRef,numbers);
+   alert("새 번호 세트가 추가되었습니다.");
+  }else{
+   await set(ref(db,`participants/${c}/${s}/${id}`),numbers);
+   alert("번호가 수정되었습니다.");
+  }
+
+  document.querySelectorAll(".numInput").forEach(input=>{
+   input.value="";
+  });
+
+  $("ticketSelect").value="new";
+  populateTicketOptions();
+
  }catch(error){
   alert("저장 실패: "+error.message);
  }
 }
 
-// 숫자 삭제
+// 번호 삭제
 async function deleteNumbers(){
 
  if(!auth.currentUser){
@@ -414,48 +731,141 @@ async function deleteNumbers(){
 
  const c=$("adminClass").value;
  const s=$("adminSlot").value;
+ const id=$("ticketSelect").value;
 
- if(!confirm(c+"반 "+s+"번의 번호를 삭제할까요?"))return;
+ if(id==="new"){
+  alert("삭제할 번호 세트를 먼저 선택하세요.");
+  return;
+ }
+
+ if(!confirm(c+"반 "+s+"번의 선택한 번호 세트를 삭제할까요?"))return;
 
  try{
-  await remove(ref(db,`participants/${c}/${s}`));
+
+  if(Array.isArray(studentData)){
+   await remove(ref(db,`participants/${c}/${s}`));
+  }else{
+   await remove(ref(db,`participants/${c}/${s}/${id}`));
+  }
+
   alert("삭제되었습니다.");
-  loadAdminEntry();
+
  }catch(error){
   alert("삭제 실패: "+error.message);
  }
 }
 
-// 실시간 데이터 수신
-onValue(ref(db,"participants"),snapshot=>{
- allData=snapshot.val()||{};
+// 당첨 번호 입력값 표시
+function loadWinningInputs(){
 
- if(!$("numberPage").classList.contains("hidden")){
-  openClass(currentClass);
+ const inputs=[...document.querySelectorAll(".winningInput")];
+
+ inputs.forEach((input,i)=>{
+  input.value=winningData?.numbers?.[i]??"";
+ });
+
+ $("bonusInput").value=winningData?.bonus??"";
+
+ $("winningStatus").textContent=winningData
+  ?"당첨 번호가 등록되어 있습니다."
+  :"아직 당첨 번호가 입력되지 않았습니다.";
+}
+
+// 당첨 번호 저장
+async function saveWinningNumbers(){
+
+ if(!auth.currentUser){
+  alert("관리자 로그인이 필요합니다.");
+  return;
  }
 
- if(!$("detailPage").classList.contains("hidden")){
-  openDetail(currentSlot);
+ const inputs=[...document.querySelectorAll(".winningInput")];
+ const numbers=inputs.map(input=>Number(input.value));
+ const bonus=Number($("bonusInput").value);
+
+ if(inputs.some(input=>input.value.trim()==="")||
+    numbers.some(n=>!Number.isInteger(n)||n<1||n>45)){
+  alert("당첨 번호 6개를 모두 입력하세요.");
+  return;
  }
 
- updateStatistics();
-});
+ if(new Set(numbers).size!==6){
+  alert("당첨 번호에 중복된 숫자가 있습니다.");
+  return;
+ }
 
-// 등록 현황
-function updateStatistics(){
+ if(!Number.isInteger(bonus)||bonus<1||bonus>45){
+  alert("보너스 번호를 1~45 사이에서 입력하세요.");
+  return;
+ }
+
+ if(numbers.includes(bonus)){
+  alert("보너스 번호는 당첨 번호 6개와 달라야 합니다.");
+  return;
+ }
+
+ if(!confirm("당첨 번호를 저장하고 결과를 발표할까요?"))return;
+
+ try{
+  await set(ref(db,"draw"),{
+   numbers,
+   bonus,
+   updatedAt:Date.now()
+  });
+
+  alert("당첨 번호가 저장되었습니다.");
+
+ }catch(error){
+  alert("저장 실패: "+error.message);
+ }
+}
+
+// 당첨 번호 삭제
+async function deleteWinningNumbers(){
 
  if(!auth.currentUser)return;
 
- let html="";
+ if(!confirm("당첨 번호를 삭제할까요?"))return;
 
- for(let c=1;c<=7;c++){
-  const count=Object.keys(allData[c]||{}).length;
-  html+=`<p>${c}반 : ${count}/28명 등록</p>`;
+ try{
+  await remove(ref(db,"draw"));
+  alert("당첨 번호가 삭제되었습니다.");
+ }catch(error){
+  alert("삭제 실패: "+error.message);
  }
-
- $("statistics").innerHTML=html;
 }
 
+// 현재 선택한 학생의 등록 현황
+function updateStudentStatistics(){
+
+ const tickets=getTickets();
+
+ $("studentStatistics").textContent=
+ $("adminClass").value+"반 "+
+ $("adminSlot").value+"번 : "+
+ tickets.length+"세트 등록됨";
+}
+
+// 당첨 번호만 별도로 실시간 감시
+onValue(
+ ref(db,"draw"),
+ snapshot=>{
+  winningData=snapshot.val()||null;
+
+  if(!$("detailPage").classList.contains("hidden")&&activeMode==="student"){
+   renderStudentDetail();
+  }
+
+  if(auth.currentUser){
+   loadWinningInputs();
+  }
+ },
+ error=>{
+  console.error("당첨 번호 읽기 오류:",error);
+ }
+);
+
+// 전역 함수 연결
 window.goHome=goHome;
 window.goNumbers=goNumbers;
 window.showLogin=showLogin;
@@ -463,6 +873,8 @@ window.login=login;
 window.logout=logout;
 window.saveNumbers=saveNumbers;
 window.deleteNumbers=deleteNumbers;
+window.saveWinningNumbers=saveWinningNumbers;
+window.deleteWinningNumbers=deleteWinningNumbers;
 
 initialize();
 
